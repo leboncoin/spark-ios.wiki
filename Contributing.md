@@ -35,16 +35,20 @@ Code should be covered by tests
 
 ### Mocking
 
-For mocking we are using [sourcery](https://github.com/krzysztofzablocki/Sourcery). This tool creates mocks for our protocols you've marked with `// sourcery: AutoMockable`. For example
+For mocking we are using [sourcery](https://github.com/krzysztofzablocki/Sourcery). This tool creates mocks for our protocols you've marked with `// sourcery: AutoMockable`. 
 
+For example:
 `// sourcery: AutoMockable`
+
 `protocol YourProtocolName {`
+
    `func yourFunc()`
+
 `}`
 
 Running [sourcery](https://github.com/krzysztofzablocki/Sourcery) will create `class YorProtocolGeneratedMock: YourProtocolName` which could be used in testing.
 
-To do so, just run 'sourcery' command in root of the project.
+To do so, just run `sourcery` command in root of the project.
 
 ### Snapshot Testing
 

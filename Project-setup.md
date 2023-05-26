@@ -1,0 +1,1 @@
+Page with setup instructions to the project

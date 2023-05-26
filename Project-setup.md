@@ -1,1 +1,3 @@
-Page with setup instructions to the project
+# Installation 
+
+Carthage: `github "adevinta/spark-ios" == 0.3.1`

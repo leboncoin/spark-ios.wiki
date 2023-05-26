@@ -1,11 +1,11 @@
-#Border
+# Border
 
-#Colors
+# Colors
 
-#Elevation
+# Elevation
 
-#Layout
+# Layout
 
-#Typography
+# Typography
 
-#Dims
+# Dims

@@ -38,6 +38,7 @@ Code should be covered by tests
 For mocking we are using [sourcery](https://github.com/krzysztofzablocki/Sourcery). This tool creates mocks for our protocols you've marked with `// sourcery: AutoMockable`. 
 
 For example:
+
 `// sourcery: AutoMockable`
 
 `protocol YourProtocolName {`

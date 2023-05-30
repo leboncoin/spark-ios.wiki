@@ -10,7 +10,7 @@ Latest [Xcode](https://apps.apple.com/de/app/xcode/id497799835) installed on you
 
 [xcodegen](https://github.com/yonaskolb/XcodeGen)
 
-In project repository run: `xcodegen` and `.xcproj` file would be generated.
+Run `xcodegen` inn project repository and `.xcproj` file would be generated.
 
 ## Pull Requests
 

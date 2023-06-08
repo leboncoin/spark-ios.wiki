@@ -92,6 +92,7 @@ var body: some View {
 # Bottom-sheet
 
 # Button
+Buttons are clickable elements used to trigger actions
 
 # Checkbox
 The checkbox component is comprised of a box and label. If there is a group of checkboxes, a group label can be added.

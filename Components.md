@@ -94,6 +94,41 @@ var body: some View {
 # Button
 Buttons are clickable elements used to trigger actions
 
+# Usage
+Button is available in UIKit only for now. 
+
+## ButtonUIView
+Parameters:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `text`: The button text.
+* `icon`: Positions the checkbox on the leading or trailing edge of the view.
+* `state`: The control state controls whether the button is enabled or disabled.
+* `variant`: Button variant sets the styling of the button.
+* `intentColor`: Button variant sets the intent and colors of the button.
+
+## Usage
+
+```
+let button = ButtonUIView(
+	theme: theme,
+	text: "Tap Me",
+	icon: .trailing(icon: UIImage(systemName: "trash")!),
+	state: .enabled,
+	variant: .filled,
+	intentColor: intent
+)
+view.addSubview(button)
+button.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16).isActive = true
+button.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16).isActive = true
+button.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor).isActive = true
+button.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
+```
+
+There's a `ButtonUIViewDelegate` with optional functions to recieve tap and touch events:
+* `buttonWasTapped(ButtonUIView:)` - This is equivalent to receiving `button(button, didReceive: .touchUpInside)`.
+* `button(ButtonUIView:, didRecieve: ButtonTouchEvent)` - event is called when button recieves any of `ButtonTouchEvent`. 
+**Important note**: `buttonWasTapped()` is called as well.
+
 # Checkbox
 The checkbox component is comprised of a box and label. If there is a group of checkboxes, a group label can be added.
 

@@ -199,7 +199,7 @@ To change them and badge value next functions are available:
 * `.format(BadgeFormat) -> Self` where `Self` is `BadgeView`: updates format.
 
 ### Examples
-#### `BadgeUIView`
+#### BadgeUIView
 
 ```
 let badgeView = BadgeUIView(

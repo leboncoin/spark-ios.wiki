@@ -27,6 +27,134 @@ Group view has next parameters:
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `accessibilityIdentifierPrefix`: All checkbox-views are prefixed by this identifier followed by the `CheckboxGroupItemProtocol`-identifier.
 
+### Examples
+#### CheckboxUIGroupView
+
+```
+private var checkboxGroupLayout: CheckboxGroupLayout = .vertical
+
+private var items: [any CheckboxGroupItemProtocol] = [
+    CheckboxGroupItem(title: "Entry", id: "1", selectionState: .selected, state: .error(message: "An unknown error occured.")),
+    CheckboxGroupItem(title: "Entry 2", id: "2", selectionState: .unselected),
+    CheckboxGroupItem(title: "Entry 3", id: "3", selectionState: .unselected),
+    CheckboxGroupItem(title: "Entry 4", id: "4", selectionState: .unselected, state: .success(message: "Great!")),
+    CheckboxGroupItem(title: "Entry 5", id: "5", selectionState: .unselected, state: .disabled),
+    CheckboxGroupItem(title: "Entry 6", id: "6", selectionState: .unselected),
+    CheckboxGroupItem(title: "Entry 7", id: "7", selectionState: .unselected),
+    CheckboxGroupItem(title: "Entry 8", id: "8", selectionState: .unselected)
+] {
+    didSet {
+        self.updateSelection()
+    }
+}
+
+let groupView = CheckboxGroupUIView(
+    checkedImage: checkedImage,
+    items: .init(
+        get: { [weak self] in
+            self?.items ?? []
+        },
+        set: { [weak self] in
+            self?.items = $0
+        }
+    ),
+    layout: self.checkboxGroupLayout,
+    checkboxPosition: .left,
+    theme: theme,
+    accessibilityIdentifierPrefix: "abc"
+)
+groupView.translatesAutoresizingMaskIntoConstraints = false
+
+view.addSubview(groupView)
+
+let spacing: CGFloat = self.checkboxGroupLayout == .vertical ? 0 : 16
+
+groupView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: spacing).isActive = true
+groupView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor).isActive = true
+groupView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8).isActive = true
+groupView.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
+```
+
+#### CheckboxGroupView
+
+```
+let position: CheckboxPosition
+@State private var items: [any CheckboxGroupItemProtocol] = [
+     CheckboxGroupItem(title: "Apple", id: "1", selectionState: .selected, state: .error(message: "An unknown error occured.")),
+     CheckboxGroupItem(title: "Cake", id: "2", selectionState: .indeterminate),
+     CheckboxGroupItem(title: "Fish", id: "3", selectionState: .unselected),
+     CheckboxGroupItem(title: "Fruit", id: "4", selectionState: .unselected, state: .success(message: "Great!")),
+     CheckboxGroupItem(title: "Vegetables", id: "5", selectionState: .unselected, state: .disabled)
+]
+
+var body: some View {
+    HStack {
+        let checkedImage = UIImage(systemName: "checkmark")!.withRenderingMode(.alwaysTemplate)
+
+        CheckboxGroupView(
+            checkedImage: checkedImage,
+            items: $items,
+            checkboxPosition: self.position,
+            theme: self.theme,
+            accessibilityIdentifierPrefix: "group"
+        )
+        Spacer()
+    }
+    .padding()
+}
+```
+
+#### CheckboxUIView
+
+```
+private var checkBoxSelectionState: CheckboxSelectionState = .unselected
+let checkedImage = UIImage(systemName: "checkmark")!.withRenderingMode(.alwaysTemplate)
+
+let checkbox = CheckboxUIView(
+    theme: theme,
+    text: "Test",
+    checkedImage: checkedImage,
+    state: .enabled,
+    selectionState: .init(
+        get: { [weak self] in
+            return self?.checkBoxSelectionState ?? .indeterminate
+        },
+        set: { [weak self] in
+            self?.checkBoxSelectionState = $0
+        }
+    ),
+    checkboxPosition: .left
+)
+checkbox.accessibilityIdentifier = "abcCheckbox"
+checkbox.translatesAutoresizingMaskIntoConstraints = false
+view.addSubview(checkbox)
+
+checkbox.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor).isActive = true
+checkbox.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor).isActive = true
+checkbox.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor).isActive = true
+checkbox.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
+```
+
+#### CheckboxView
+
+```
+@State private var selection: CheckboxSelectionState = .selected
+
+var body: some View {
+    VStack {
+        Text("Lorem Ipsum is dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard")
+        CheckboxView(
+            text: "Do you agree?", 
+            checkedImage: checkedImage, 
+            checkboxPosition: .left,
+            theme: self.theme,
+            state: .enabled, 
+            selectionState: $selection
+        )
+    }
+}
+```
+
 # Radio-button
 Component used when only one choice may be selected in a series of options.
 

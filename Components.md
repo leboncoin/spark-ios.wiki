@@ -198,8 +198,8 @@ To change them and badge value next functions are available:
 * `.size(BadgeSize) -> Self` where `Self` is `BadgeView`: updates size.
 * `.format(BadgeFormat) -> Self` where `Self` is `BadgeView`: updates format.
 
-## Examples
-### `BadgeUIView`
+### Examples
+#### `BadgeUIView`
 
 ```
 let badgeView = BadgeUIView(
@@ -227,7 +227,7 @@ NSLayoutConstraint.activate([
 ])
 ```
 
-### BadgeView
+#### BadgeView
 
 ```
 @State var badgeValue: Int? = 3

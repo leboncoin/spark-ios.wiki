@@ -1,6 +1,97 @@
-# Button
 
-# Icon Button
+# Avatar
+
+# Badge
+A badge is a visual indicator for numeric values such as tallies and scores.
+
+## Usage
+Badge is available both in UIKit and SwiftUI. There are `BadgeUIView` and `BadgeView`. 
+
+### BadgeUIView
+Parameters:
+* `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `badgeType`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `primary`, `secondary`, `success`. Colours for badge are set based on these types.
+* `badgeSize`: `.normal` by default. Also `.small` is available.
+* `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
+* `format`: `BadgeFormat` property that determines text appearance. Available formats are: 
+    * `.default` — simple number is shown
+    * `.overflowCounter(maxValue:)` — define max value of the badge and everything that is more than `maxValue`, would be shown as `maxValue+`.
+    * `custom(formatter:)` - you can define your own behaviour by implementing `formatter` that conforming to `BadgeFormatting` protocol with `func formatText(for: Int?) -> String`.
+* `isBadgeOutlined`: Boolean property that determines should border be shown or not. `true` by default.
+
+To update Badge there are several functions available:
+* `setBadgeType(BadgeIntentType)` — updates intent type.
+* `setBadgeOutlineEnabled(Bool)` - updates outline state.
+* `setBadgeValue(Int?)` — updates value.
+* `setBadgeFormat(BadgeFormat)` — updates format.
+* `setBadgeSize(BadgeSize)` — updates size.
+* `setBadgeTheme(Theme)` — updates theme that is currently in use.
+
+### BadgeView
+Parameters:
+* `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `badgeType`: Badge intent type.
+* `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
+
+`BadgeView` view has `badgeFormat` and `isBadgeOutlined` set by default to `.default` and `true`. 
+To change them and badge value next functions are available:
+* `.outlined(Bool) -> Self` where `Self` is `BadgeView`: updates outline state. 
+* `.size(BadgeSize) -> Self` where `Self` is `BadgeView`: updates size.
+* `.format(BadgeFormat) -> Self` where `Self` is `BadgeView`: updates format.
+
+### Examples
+#### BadgeUIView
+
+```
+let badgeView = BadgeUIView(
+                theme: self.theme,
+                badgeType: .primary,
+                badgeSize: .normal,
+                value: 22,
+                format: .overflowCounter(maxValue: 20)
+            )
+
+let containerView = UIView()
+containerView.translatesAutoresizingMaskIntoConstraints = false
+let label = UILabel()
+label.translatesAutoresizingMaskIntoConstraints = false
+label.text = "Messages"
+
+containerView.addSubview(label)
+containerView.addSubview(badgeView)
+NSLayoutConstraint.activate([
+    label.leadingAnchor.constraint(greaterThanOrEqualTo: containerView.leadingAnchor),
+    label.topAnchor.constraint(equalTo: containerView.topAnchor),
+    label.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
+    badgeView.leadingAnchor.constraint(equalTo: label.trailingAnchor, constant: 5),
+    badgeView.centerYAnchor.constraint(equalTo: label.centerYAnchor, constant: 0)
+])
+```
+
+#### BadgeView
+
+```
+@State var badgeValue: Int? = 3
+@State var badgeIsOutlined: Bool = true
+@State var badgeFormat: BadgeFormat = .overflowCounter(maxValue: 10)
+
+var body: some View {
+    HStack {
+        Text("Messages")
+        BadgeView(
+            theme: self.theme,
+            badgeType: .primary,
+            value: badgeValue
+        )
+        .format(badgeFormat)
+        .outlined(badgeIsOutlined)
+    }
+}
+```
+
+# Bottom-sheet
+
+# Button
 
 # Checkbox
 The checkbox component is comprised of a box and label. If there is a group of checkboxes, a group label can be added.
@@ -155,6 +246,30 @@ var body: some View {
 }
 ```
 
+# Chip
+
+# ComboBox
+
+# DatePicker
+
+# Divider
+
+# Dropdown menu
+
+# Icon Button
+
+# Image
+
+# Label
+
+# Modal
+
+# NavigationBar
+
+# Popover
+
+# Progress-bar
+
 # Radio-button
 Component used when only one choice may be selected in a series of options.
 
@@ -282,137 +397,25 @@ var body: some View {
 }
 ```
 
+# Rating
+
+# SearchBar
+
+# Skeleton
+
+# Slider
+
+# Snack bar / Toast
+
 # Spinner
 
 # Switch
 
 # Tag
 
-# Badge
-A badge is a visual indicator for numeric values such as tallies and scores.
-
-## Usage
-Badge is available both in UIKit and SwiftUI. There are `BadgeUIView` and `BadgeView`. 
-
-### BadgeUIView
-Parameters:
-* `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `badgeType`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `primary`, `secondary`, `success`. Colours for badge are set based on these types.
-* `badgeSize`: `.normal` by default. Also `.small` is available.
-* `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
-* `format`: `BadgeFormat` property that determines text appearance. Available formats are: 
-    * `.default` — simple number is shown
-    * `.overflowCounter(maxValue:)` — define max value of the badge and everything that is more than `maxValue`, would be shown as `maxValue+`.
-    * `custom(formatter:)` - you can define your own behaviour by implementing `formatter` that conforming to `BadgeFormatting` protocol with `func formatText(for: Int?) -> String`.
-* `isBadgeOutlined`: Boolean property that determines should border be shown or not. `true` by default.
-
-To update Badge there are several functions available:
-* `setBadgeType(BadgeIntentType)` — updates intent type.
-* `setBadgeOutlineEnabled(Bool)` - updates outline state.
-* `setBadgeValue(Int?)` — updates value.
-* `setBadgeFormat(BadgeFormat)` — updates format.
-* `setBadgeSize(BadgeSize)` — updates size.
-* `setBadgeTheme(Theme)` — updates theme that is currently in use.
-
-### BadgeView
-Parameters:
-* `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `badgeType`: Badge intent type.
-* `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
-
-`BadgeView` view has `badgeFormat` and `isBadgeOutlined` set by default to `.default` and `true`. 
-To change them and badge value next functions are available:
-* `.outlined(Bool) -> Self` where `Self` is `BadgeView`: updates outline state. 
-* `.size(BadgeSize) -> Self` where `Self` is `BadgeView`: updates size.
-* `.format(BadgeFormat) -> Self` where `Self` is `BadgeView`: updates format.
-
-### Examples
-#### BadgeUIView
-
-```
-let badgeView = BadgeUIView(
-                theme: self.theme,
-                badgeType: .primary,
-                badgeSize: .normal,
-                value: 22,
-                format: .overflowCounter(maxValue: 20)
-            )
-
-let containerView = UIView()
-containerView.translatesAutoresizingMaskIntoConstraints = false
-let label = UILabel()
-label.translatesAutoresizingMaskIntoConstraints = false
-label.text = "Messages"
-
-containerView.addSubview(label)
-containerView.addSubview(badgeView)
-NSLayoutConstraint.activate([
-    label.leadingAnchor.constraint(greaterThanOrEqualTo: containerView.leadingAnchor),
-    label.topAnchor.constraint(equalTo: containerView.topAnchor),
-    label.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
-    badgeView.leadingAnchor.constraint(equalTo: label.trailingAnchor, constant: 5),
-    badgeView.centerYAnchor.constraint(equalTo: label.centerYAnchor, constant: 0)
-])
-```
-
-#### BadgeView
-
-```
-@State var badgeValue: Int? = 3
-@State var badgeIsOutlined: Bool = true
-@State var badgeFormat: BadgeFormat = .overflowCounter(maxValue: 10)
-
-var body: some View {
-    HStack {
-        Text("Messages")
-        BadgeView(
-            theme: self.theme,
-            badgeType: .primary,
-            value: badgeValue
-        )
-        .format(badgeFormat)
-        .outlined(badgeIsOutlined)
-    }
-}
-```
-
-# Chip
-
-# Label
-
 # Text-View
-
-# Modal
-
-# Popover
-
-# Progress-bar
-
-# Slider
-
-# Avatar
-
-# Dropdown menu
-
-# Rating
-# Skeleton
-
-# Bottom-sheet
-
-# Snack bar / Toast
-
-# DatePicker
-
-# Divider
-
-# NavigationBar
-
-# SearchBar
 
 # TopBar
 
-# Image
-
-# ComboBox
 
 

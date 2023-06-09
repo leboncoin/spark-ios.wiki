@@ -8,7 +8,7 @@ A badge is a visual indicator for numeric values such as tallies and scores.
 Badge is available both in UIKit and SwiftUI. There are `BadgeUIView` and `BadgeView`. 
 
 ### BadgeUIView
-Parameters:
+**Parameters**:
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `badgeType`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `primary`, `secondary`, `success`. Colours for badge are set based on these types.
 * `badgeSize`: `.normal` by default. Also `.small` is available.
@@ -19,6 +19,7 @@ Parameters:
     * `custom(formatter:)` - you can define your own behaviour by implementing `formatter` that conforming to `BadgeFormatting` protocol with `func formatText(for: Int?) -> String`.
 * `isBadgeOutlined`: Boolean property that determines should border be shown or not. `true` by default.
 
+**Modifiers**:
 To update Badge there are several functions available:
 * `setBadgeType(BadgeIntentType)` — updates intent type.
 * `setBadgeOutlineEnabled(Bool)` - updates outline state.
@@ -28,11 +29,12 @@ To update Badge there are several functions available:
 * `setBadgeTheme(Theme)` — updates theme that is currently in use.
 
 ### BadgeView
-Parameters:
+**Parameters**:
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `badgeType`: Badge intent type.
 * `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
 
+**Modifiers**:
 `BadgeView` view has `badgeFormat` and `isBadgeOutlined` set by default to `.default` and `true`. 
 To change them and badge value next functions are available:
 * `.outlined(Bool) -> Self` where `Self` is `BadgeView`: updates outline state. 

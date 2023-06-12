@@ -295,7 +295,6 @@ Chip is available in UIKit only for now.
 ### ChipUIView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `text`: The button text.
 * `intentColor`: The intent of the chip, e.g. primary, secondary
 * `variant`: The chip variant, e.g. outlined, filled.
 * `text`: The text label.

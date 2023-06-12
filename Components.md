@@ -522,10 +522,10 @@ var body: some View {
 # Tag
 Tags are used to label content and help users quickly recognize info about them: Categories, Status... Can be applied with different colors and designs that are associated with a content due to its characteristics: new content, unvisited content, featured content... Users can’t interact with Tags.
 
-# Usage
+## Usage
 Tag is available both in UIKit and SwiftUI. 
 
-## TagUIView
+### TagUIView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `intentColor`: The intent of the tag, e.g. primary, secondary
@@ -535,7 +535,7 @@ Parameters:
 
 **Note**: you can use Tag with text and/or icon. But one of these properties is a must have!
 
-## TagView
+### TagView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 

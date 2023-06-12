@@ -10,7 +10,7 @@ Badge is available both in UIKit and SwiftUI. There are `BadgeUIView` and `Badge
 ### BadgeUIView
 **Parameters**:
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `badgeType`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `primary`, `secondary`, `success`. Colours for badge are set based on these types.
+* `badgeType`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `primary`, `secondary`, `success`. Colors for badge are set based on these types.
 * `badgeSize`: `.normal` by default. Also `.small` is available.
 * `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
 * `format`: `BadgeFormat` property that determines text appearance. Available formats are: 
@@ -114,12 +114,12 @@ Parameters:
 
 ```
 let button = ButtonUIView(
-	theme: theme,
-	text: "Tap Me",
-	icon: .trailing(icon: UIImage(systemName: "trash")!),
-	state: .enabled,
-	variant: .filled,
-	intentColor: intent
+   theme: theme,
+   text: "Tap Me",
+   icon: .trailing(icon: UIImage(systemName: "trash")!),
+   state: .enabled,
+   variant: .filled,
+   intentColor: intent
 )
 view.addSubview(button)
 button.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16).isActive = true
@@ -140,7 +140,7 @@ The checkbox component is comprised of a box and label. If there is a group of c
 Checkboxes are available both in UIKit and SwiftUI. For standalone usage there are `CheckboxUIView` and `CheckboxView`. For group usage - `CheckboxUIGroupView` and `CheckboxGroupView`.
 
 ### CheckboxUIView/CheckboxView
-Checkbox has customisable parameters in initialisation:
+Checkbox has customisable parameters in initialization:
 * `text`: The checkbox text.
 * `checkedImage`: The tick-checkbox image for checked-state.
 * `checkboxPosition`: Positions the checkbox on the leading or trailing edge of the view.
@@ -307,10 +307,10 @@ Parameters:
 
 ```
 let chip: ChipUIView = .init(
-	theme: theme,
-	intentColor: intent,
-	variant: variant,
-	label: "Only label"
+   theme: theme,
+   intentColor: intent,
+   variant: variant,
+   label: "Only label"
 )
 chip.action = {}
 
@@ -329,8 +329,8 @@ Component is also optional and not required for action to work.
 let icon = UIImage(imageLiteralResourceName: "alert")
 
 let chip = ChipUIView(theme: theme,
-				  intentColor: .primary,
-				  variant: .filled,
+              intentColor: .primary,
+              variant: .filled,
                   label: "Not selected",
                   iconImage: icon)
 let component = UIImageView(image: UIImage.strokedCheckmark)
@@ -385,7 +385,7 @@ Component used when only one choice may be selected in a series of options.
 Radio buttons are available both in UIKit and SwiftUI. For standalone usage there are `RadioButtonUIView` and `RadioButtonView`. For grouped usage - `RadioButtonUIGroupView` and `RadioButtonGroupView`.
 
 ### RadioButtonUIView/RadioButtonView
-Radio button has customisable parameters in initialisation:
+Radio button has customisable parameters in initialization:
 * `theme`: The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `id`: A unique ID identifing the value of the item
 * `label`: A text describing the value
@@ -615,6 +615,3 @@ TagView(theme: self.theme)
 # Text-View
 
 # TopBar
-
-
-

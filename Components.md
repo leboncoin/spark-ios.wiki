@@ -287,6 +287,74 @@ var body: some View {
 ```
 
 # Chip
+Chips help users quickly recognize an important information that has been entered by them, trigger actions, make selections, or filter content.
+
+# Usage
+Chip is available in UIKit only for now. 
+
+## ButtonUIView
+Parameters:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `text`: The button text.
+* `intentColor`: The intent of the chip, e.g. primary, secondary
+* `variant`: The chip variant, e.g. outlined, filled.
+* `text`: The text label.
+* `iconImage`: An icon used in chip.
+
+**Note**: you can use Chip with text and/or icon.
+
+## Usage
+
+```
+let chip: ChipUIView = .init(
+	theme: theme,
+	intentColor: intent,
+	variant: variant,
+	label: "Only label"
+)
+chip.action = {}
+
+view.addSubview(chip)
+chip.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
+chip.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
+chip.topAnchor.constraint(equalTo: view.topAnchor).isActive = true
+chip.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor).isActive = true
+```
+
+### Chip with component
+Chip has an optional action. If the action is given, the Chip will act like a button and have a pressed state.
+Component is also optional and not required for action to work.
+
+```
+let icon = UIImage(imageLiteralResourceName: "alert")
+
+let chip = ChipUIView(theme: theme,
+				  intentColor: .primary,
+				  variant: .filled,
+                  label: "Not selected",
+                  iconImage: icon)
+let component = UIImageView(image: UIImage.strokedCheckmark)
+
+var selected = false
+chip.action = {
+    selected.toggle()
+    if selected {
+        chip.text = "Selected"
+        chip.component = component
+        chip.variant = .tinted
+    } else {
+        chip.component = nil
+        chip.text = "Not selected"
+        chip.variant = .filled
+    }
+}
+
+view.addSubview(chip)
+chip.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20).isActive = true
+chip.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20).isActive = true
+chip.topAnchor.constraint(equalTo: view.topAnchor).isActive = true
+chip.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor).isActive = true
+```
 
 # ComboBox
 

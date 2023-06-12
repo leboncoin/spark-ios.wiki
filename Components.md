@@ -520,6 +520,97 @@ var body: some View {
 # Switch
 
 # Tag
+# Tag
+Tags are used to label content and help users quickly recognize info about them: Categories, Status... Can be applied with different colors and designs that are associated with a content due to its characteristics: new content, unvisited content, featured content... Users can’t interact with Tags.
+
+# Usage
+Tag is available both in UIKit and SwiftUI. 
+
+## TagUIView
+Parameters:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intentColor`: The intent of the tag, e.g. primary, secondary
+* `variant`: The tag variant, e.g. `outlined`, `filled`, `tinted`.
+* `iconImage`: An icon used in tag.
+* `text`: The text of the tag.
+
+**Note**: you can use Tag with text and/or icon. But one of these properties is a must have!
+
+## TagView
+### Parameters:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+
+### Default values:
+* `intentColor`: `.primary`.
+* `variant`: `.filled`.
+* `iconImage`: `nil`.
+* `text`: `nil`.
+
+### Modifiers
+**Note**: You must use the Modifier to add at least iconImage or/and text.
+* `.intentColor(TagIntentColor) -> Self`.
+* `.variant(TagVariant) -> Self`.
+* `.text(String?) -> Self`.
+* `.iconImage(Image?) -> Self`.
+* `.accessibility(String, String? = nil) -> some View`: first parameter is the accessibility identifier. Second -- is the label identifier. If value is nil and text is set, the label identifier will be the text value. Returns current Tag view.
+
+### Usage
+#### TagUIView
+
+```
+let iconImage = UIImage(named: "tag_image") ?? UIImage()
+
+// Tag with both icon and text
+let fullTagView = TagUIView(
+    theme: self.theme,
+    intentColor: .alert,
+    variant: .tinted,
+    iconImage: iconImage,
+    text: self.itemViewModel.text
+)
+
+// Tag with icon only
+let iconTagView = TagUIView(
+    theme: self.theme,
+    intentColor: .danger,
+    variant: .filled,
+    iconImage: iconImage
+)
+
+// Tag with text only
+let textTagView = TagUIView(
+    theme: self.theme,
+    intentColor: .info,
+    variant: .outlined,
+    text: "Tag with text only"
+)
+```
+
+#### TagView
+
+```
+TagView(theme: self.theme)
+    .intentColor(.neutral)
+    .variant(.tinted)
+    .iconImage(Image("checkbox"))
+    .text("Tag with text only")
+    .accessibility(identifier: "MyTag0",
+                   label: "It's my first tag")
+
+TagView(theme: self.theme)
+    .intentColor(.secondary)
+    .variant(.filled)
+    .iconImage(Image("checkbox"))
+    .accessibility(identifier: "MyTag1",
+                   label: "It's my second tag")
+
+TagView(theme: self.theme)
+    .intentColor(.success)
+    .variant(.outlined)
+    .text("It's my third tag")
+    .accessibility(identifier: "MyTag2",
+                   label: nil)
+```
 
 # Text-View
 

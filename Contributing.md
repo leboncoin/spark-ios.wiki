@@ -69,6 +69,7 @@ Here you will find a template to write documentation for component. Please follo
 
 ## Usage: 
 If component is available in different implementation and/or interface toolkits (UIKit/SwiftUI), could you please divide usage?
+In case if component has the same init and default properties for different toolkits — feel free to merge them into one section.
 
 ### <ComponentUIView>
 Parameters: here you could list parameters required for initialisation.

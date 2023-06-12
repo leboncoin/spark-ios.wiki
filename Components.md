@@ -520,7 +520,6 @@ var body: some View {
 # Switch
 
 # Tag
-# Tag
 Tags are used to label content and help users quickly recognize info about them: Categories, Status... Can be applied with different colors and designs that are associated with a content due to its characteristics: new content, unvisited content, featured content... Users can’t interact with Tags.
 
 # Usage
@@ -537,24 +536,25 @@ Parameters:
 **Note**: you can use Tag with text and/or icon. But one of these properties is a must have!
 
 ## TagView
-### Parameters:
+Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 
-### Default values:
+Default values:
 * `intentColor`: `.primary`.
 * `variant`: `.filled`.
 * `iconImage`: `nil`.
 * `text`: `nil`.
 
-### Modifiers
-**Note**: You must use the Modifier to add at least iconImage or/and text.
+Modifiers:
 * `.intentColor(TagIntentColor) -> Self`.
 * `.variant(TagVariant) -> Self`.
 * `.text(String?) -> Self`.
 * `.iconImage(Image?) -> Self`.
 * `.accessibility(String, String? = nil) -> some View`: first parameter is the accessibility identifier. Second -- is the label identifier. If value is nil and text is set, the label identifier will be the text value. Returns current Tag view.
 
-### Usage
+**Note**: You must use the Modifier to add at least iconImage or/and text.
+
+### Examples
 #### TagUIView
 
 ```

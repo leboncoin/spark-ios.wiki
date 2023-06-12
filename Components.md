@@ -36,10 +36,12 @@ To update Badge there are several functions available:
 
 **Modifiers**:
 `BadgeView` view has `badgeFormat` and `isBadgeOutlined` set by default to `.default` and `true`. 
-To change them and badge value next functions are available:
+There are modifiers for Badge:
 * `.outlined(Bool) -> Self` where `Self` is `BadgeView`: updates outline state. 
 * `.size(BadgeSize) -> Self` where `Self` is `BadgeView`: updates size.
 * `.format(BadgeFormat) -> Self` where `Self` is `BadgeView`: updates format.
+* `.theme(SparkTheme) -> Self` where `Self` is `BadgeView`: updates theme.
+* `.value(Int?) -> Self` where `Self` is `BadgeView`: updates value.
 
 ### Examples
 #### BadgeUIView

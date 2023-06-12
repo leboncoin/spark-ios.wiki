@@ -59,3 +59,55 @@ For snapshot testing we are using a sub-directory [spark-ios-snapshots](https://
 You should create the same branch in snapshots git repository (e.g. feature/component/componentname in [spark-ios](https://github.com/adevinta/spark-ios) and [spark-ios-snapshots]((https://github.com/adevinta/spark-ios-snapshots)). The PR will then use the snapshots from this branch while executing the tests.
 
 If there are no available snapshots for your component, running snapshots tests for the first time will create them in subdirectory `spark-ios-snapshots` of [spark-ios](https://github.com/adevinta/spark-ios) with the name of component.
+
+## Documentation writing
+
+Here you will find a template to write documentation for component. Please follow it.
+
+```
+# <Name of the component>
+
+## Usage: 
+If component is available in different implementation and/or interface toolkits (UIKit/SwiftUI), could you please divide usage?
+
+### <ComponentUIView>
+Parameters: here you could list parameters required for initialisation.
+
+Default values: here you could provide parameters that are set by default and not listed in init method.
+
+Modifiers: here you could list modifiers available for view to edit default parameters if applicable.
+
+### <ComponentView>
+Parameters: here you could list parameters required for initialisation.
+
+Default values: here you could provide parameters that are set by default and not listed in init method.
+
+Modifiers: here you could list modifiers available for view to edit default parameters if applicable.
+
+### <ComponentUIGroupView>
+Parameters: here you could list parameters required for initialisation.
+
+Default values: here you could provide parameters that are set by default and not listed in init method.
+
+Modifiers: here you could list modifiers available for view to edit default parameters if applicable.
+
+### <ComponentGroupView>
+Parameters: here you could list parameters required for initialisation.
+
+Default values: here you could provide parameters that are set by default and not listed in init method.
+
+Modifiers: here you could list modifiers available for view to edit default parameters if applicable.
+
+## Examples
+### <ComponentUIView>
+
+<Code snippet of usage>
+
+### <ComponentView>
+
+<Code snippet of usage>
+
+### <ComponentUIGroupView>
+
+<Code snippet of usage>
+```

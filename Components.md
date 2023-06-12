@@ -43,8 +43,8 @@ There are modifiers for Badge:
 * `.theme(SparkTheme) -> Self` where `Self` is `BadgeView`: updates theme.
 * `.value(Int?) -> Self` where `Self` is `BadgeView`: updates value.
 
-### Examples
-#### BadgeUIView
+## Examples
+### BadgeUIView
 
 ```
 let badgeView = BadgeUIView(
@@ -72,7 +72,7 @@ NSLayoutConstraint.activate([
 ])
 ```
 
-#### BadgeView
+### BadgeView
 
 ```
 @State var badgeValue: Int? = 3
@@ -110,7 +110,7 @@ Parameters:
 * `variant`: Button variant sets the styling of the button.
 * `intentColor`: Button variant sets the intent and colors of the button.
 
-### Example
+## Example
 
 ```
 let button = ButtonUIView(
@@ -158,8 +158,8 @@ Group view has next parameters:
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `accessibilityIdentifierPrefix`: All checkbox-views are prefixed by this identifier followed by the `CheckboxGroupItemProtocol`-identifier.
 
-### Examples
-#### CheckboxUIGroupView
+## Examples
+### CheckboxUIGroupView
 
 ```
 private var checkboxGroupLayout: CheckboxGroupLayout = .vertical
@@ -206,7 +206,7 @@ groupView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, cons
 groupView.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
 ```
 
-#### CheckboxGroupView
+### CheckboxGroupView
 
 ```
 let position: CheckboxPosition
@@ -235,7 +235,7 @@ var body: some View {
 }
 ```
 
-#### CheckboxUIView
+### CheckboxUIView
 
 ```
 private var checkBoxSelectionState: CheckboxSelectionState = .unselected
@@ -266,7 +266,7 @@ checkbox.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor).isAct
 checkbox.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
 ```
 
-#### CheckboxView
+### CheckboxView
 
 ```
 @State private var selection: CheckboxSelectionState = .selected
@@ -302,8 +302,8 @@ Parameters:
 
 **Note**: you can use Chip with text and/or icon.
 
-### Examples
-#### ChipUIView
+## Examples
+### ChipUIView
 
 ```
 let chip: ChipUIView = .init(
@@ -321,7 +321,7 @@ chip.topAnchor.constraint(equalTo: view.topAnchor).isActive = true
 chip.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor).isActive = true
 ```
 
-#### ChipUIView with component
+### ChipUIView with component
 Chip has an optional action. If the action is given, the Chip will act like a button and have a pressed state.
 Component is also optional and not required for action to work.
 
@@ -400,8 +400,8 @@ Group view has next parameters:
 * `selectedID`: a binding to the selected value.
 * `items`: A list of `RadioButtonItem` — simple struct for defining radio buttons.
 
-### Examples
-#### RadioButtonUIGroupView
+## Examples
+### RadioButtonUIGroupView
 
 ```
 private lazy var radioButtonItems: [RadioButtonItem<String>] = [
@@ -439,7 +439,7 @@ stackView.translatesAutoresizingMaskIntoConstraints = false
 stackView.addArrangedSubview(groupView)
 ```
 
-#### RadioButtonGroupView
+### RadioButtonGroupView
 
 ```
 @State var selectedID: Int = 1
@@ -472,7 +472,7 @@ var body: some View {
 }
 ```
 
-#### RadioButtonUIView
+### RadioButtonUIView
 ```
 var selectedIdValue: String = ""
 var selectedId: Binding<String> = Binding<String>(
@@ -493,7 +493,7 @@ stackView.translatesAutoresizingMaskIntoConstraints = false
 stackView.addArrangedSubview(radioButton)
 ```
 
-#### RadioButtonView
+### RadioButtonView
 
 ```
 @State var selectedID: Int = 1
@@ -554,8 +554,8 @@ Modifiers:
 
 **Note**: You must use the Modifier to add at least iconImage or/and text.
 
-### Examples
-#### TagUIView
+## Examples
+### TagUIView
 
 ```
 let iconImage = UIImage(named: "tag_image") ?? UIImage()
@@ -586,7 +586,7 @@ let textTagView = TagUIView(
 )
 ```
 
-#### TagView
+### TagView
 
 ```
 TagView(theme: self.theme)

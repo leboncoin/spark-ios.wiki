@@ -98,7 +98,7 @@ var body: some View {
 # Button
 Buttons are clickable elements used to trigger actions
 
-# Usage
+## Usage
 Button is available in UIKit only for now. 
 
 ## ButtonUIView
@@ -289,7 +289,7 @@ var body: some View {
 # Chip
 Chips help users quickly recognize an important information that has been entered by them, trigger actions, make selections, or filter content.
 
-# Usage
+## Usage
 Chip is available in UIKit only for now. 
 
 ## ChipUIView

@@ -101,7 +101,7 @@ Buttons are clickable elements used to trigger actions
 ## Usage
 Button is available in UIKit only for now. 
 
-## ButtonUIView
+### ButtonUIView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `text`: The button text.
@@ -110,7 +110,7 @@ Parameters:
 * `variant`: Button variant sets the styling of the button.
 * `intentColor`: Button variant sets the intent and colors of the button.
 
-## Usage
+### Example
 
 ```
 let button = ButtonUIView(
@@ -292,7 +292,7 @@ Chips help users quickly recognize an important information that has been entere
 ## Usage
 Chip is available in UIKit only for now. 
 
-## ChipUIView
+### ChipUIView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `text`: The button text.
@@ -303,7 +303,7 @@ Parameters:
 
 **Note**: you can use Chip with text and/or icon.
 
-## Usage
+### Examples
 
 ```
 let chip: ChipUIView = .init(

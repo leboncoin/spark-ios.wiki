@@ -72,28 +72,28 @@ If component is available in different implementation and/or interface toolkits 
 In case if component has the same init and default properties for different toolkits — feel free to merge them into one section.
 
 ### <ComponentUIView>
-Parameters: here you could list parameters required for initialisation.
+Parameters: here you could list parameters required for initialization.
 
 Default values: here you could provide parameters that are set by default and not listed in init method.
 
 Modifiers: here you could list modifiers available for view to edit default parameters if applicable.
 
 ### <ComponentView>
-Parameters: here you could list parameters required for initialisation.
+Parameters: here you could list parameters required for initialization.
 
 Default values: here you could provide parameters that are set by default and not listed in init method.
 
 Modifiers: here you could list modifiers available for view to edit default parameters if applicable.
 
 ### <ComponentUIGroupView>
-Parameters: here you could list parameters required for initialisation.
+Parameters: here you could list parameters required for initialization.
 
 Default values: here you could provide parameters that are set by default and not listed in init method.
 
 Modifiers: here you could list modifiers available for view to edit default parameters if applicable.
 
 ### <ComponentGroupView>
-Parameters: here you could list parameters required for initialisation.
+Parameters: here you could list parameters required for initialization.
 
 Default values: here you could provide parameters that are set by default and not listed in init method.
 

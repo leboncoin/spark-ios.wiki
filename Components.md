@@ -105,7 +105,7 @@ Button is available in UIKit only for now.
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `text`: The button text.
-* `icon`: Positions the checkbox on the leading or trailing edge of the view.
+* `icon`: The button icon. `.none` by default.
 * `state`: The control state controls whether the button is enabled or disabled.
 * `variant`: Button variant sets the styling of the button.
 * `intentColor`: Button variant sets the intent and colors of the button.
@@ -292,7 +292,7 @@ Chips help users quickly recognize an important information that has been entere
 # Usage
 Chip is available in UIKit only for now. 
 
-## ButtonUIView
+## ChipUIView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `text`: The button text.

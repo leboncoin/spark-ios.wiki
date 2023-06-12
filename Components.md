@@ -304,6 +304,7 @@ Parameters:
 **Note**: you can use Chip with text and/or icon.
 
 ### Examples
+#### ChipUIView
 
 ```
 let chip: ChipUIView = .init(
@@ -321,7 +322,7 @@ chip.topAnchor.constraint(equalTo: view.topAnchor).isActive = true
 chip.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor).isActive = true
 ```
 
-### Chip with component
+#### ChipUIView with component
 Chip has an optional action. If the action is given, the Chip will act like a button and have a pressed state.
 Component is also optional and not required for action to work.
 

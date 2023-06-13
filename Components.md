@@ -10,34 +10,34 @@ Badge is available both in UIKit and SwiftUI. There are `BadgeUIView` and `Badge
 ### BadgeUIView
 **Parameters**:
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `badgeType`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `primary`, `secondary`, `success`. Colors for badge are set based on these types.
-* `badgeSize`: `.normal` by default. Also `.small` is available.
+* `intent`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `primary`, `secondary`, `success`. Colors for badge are set based on these types.
+* `size`: `.normal` by default. Also `.small` is available.
 * `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
 * `format`: `BadgeFormat` property that determines text appearance. Available formats are: 
     * `.default` — simple number is shown
     * `.overflowCounter(maxValue:)` — define max value of the badge and everything that is more than `maxValue`, would be shown as `maxValue+`.
     * `custom(formatter:)` - you can define your own behaviour by implementing `formatter` that conforming to `BadgeFormatting` protocol with `func formatText(for: Int?) -> String`.
-* `isBadgeOutlined`: Boolean property that determines should border be shown or not. `true` by default.
+* `isBorderVisible`: Boolean property that determines should border be shown or not. `true` by default.
 
 **Modifiers**:
 To update Badge there are several functions available:
-* `setBadgeType(BadgeIntentType)` — updates intent type.
-* `setBadgeOutlineEnabled(Bool)` - updates outline state.
-* `setBadgeValue(Int?)` — updates value.
-* `setBadgeFormat(BadgeFormat)` — updates format.
-* `setBadgeSize(BadgeSize)` — updates size.
-* `setBadgeTheme(Theme)` — updates theme that is currently in use.
+* `setIntent(BadgeIntentType)` — updates intent type.
+* `setBorderVisible(Bool)` - updates outline state.
+* `setValue(Int?)` — updates value.
+* `setFormat(BadgeFormat)` — updates format.
+* `setSize(BadgeSize)` — updates size.
+* `setTheme(Theme)` — updates theme that is currently in use.
 
 ### BadgeView
 **Parameters**:
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `badgeType`: Badge intent type.
+* `intent`: Badge intent type.
 * `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
 
 **Modifiers**:
-`BadgeView` view has `badgeFormat` and `isBadgeOutlined` set by default to `.default` and `true`. 
+`BadgeView` view has `format` and `isBorderVisible` set by default to `.default` and `true`. 
 There are modifiers for Badge:
-* `.outlined(Bool) -> Self` where `Self` is `BadgeView`: updates outline state. 
+* `.borderVisible(Bool) -> Self` where `Self` is `BadgeView`: updates outline state. 
 * `.size(BadgeSize) -> Self` where `Self` is `BadgeView`: updates size.
 * `.format(BadgeFormat) -> Self` where `Self` is `BadgeView`: updates format.
 * `.theme(SparkTheme) -> Self` where `Self` is `BadgeView`: updates theme.
@@ -48,12 +48,12 @@ There are modifiers for Badge:
 
 ```
 let badgeView = BadgeUIView(
-                theme: self.theme,
-                badgeType: .primary,
-                badgeSize: .normal,
-                value: 22,
-                format: .overflowCounter(maxValue: 20)
-            )
+    theme: self.theme,
+    intent: .primary,
+    size: .normal,
+    value: 22,
+    format: .overflowCounter(maxValue: 20)
+)
 
 let containerView = UIView()
 containerView.translatesAutoresizingMaskIntoConstraints = false
@@ -76,19 +76,19 @@ NSLayoutConstraint.activate([
 
 ```
 @State var badgeValue: Int? = 3
-@State var badgeIsOutlined: Bool = true
-@State var badgeFormat: BadgeFormat = .overflowCounter(maxValue: 10)
+@State var isBorderVisible: Bool = true
+@State var format: BadgeFormat = .overflowCounter(maxValue: 10)
 
 var body: some View {
     HStack {
         Text("Messages")
         BadgeView(
             theme: self.theme,
-            badgeType: .primary,
+            intent: .primary,
             value: badgeValue
         )
-        .format(badgeFormat)
-        .outlined(badgeIsOutlined)
+        .format(format)
+        .borderVisible(isBorderVisible)
     }
 }
 ```

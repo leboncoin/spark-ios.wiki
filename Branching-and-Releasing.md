@@ -7,40 +7,67 @@ There are two main branches:
 
 ## Steps to Create a Regular Release
 1. Start with develop 
-`git checkout develop && git pull`
+
+    ```shell
+    git checkout develop && git pull
+    ```
+
 2. Create the release branch
-`git checkout -b release`
-`git push --set-upstream origin release`
+
+    ```shell
+    git checkout -b release
+    git push --set-upstream origin release
+    ```
 
 Create the release using [the release feature in github](https://github.com/adevinta/spark-ios/releases).
 
 ## Standard Release
 Once the release has completed, the release branch needs to be merged back to main:
+
 1. Once the release is finished, merge the release back to main.
-`git checkout release && git pull`
-`git checkout main && git pull && git merge release --no-edit`
-`git push`
+
+    ```shell
+    git checkout release && git pull
+    git checkout main && git pull && git merge release --no-edit
+    git push
+    ```
 
 2. Merge main back to develop:
-`git checkout develop && git pull && git merge main --no-edit`
-`git push`
+
+    ```shell
+    git checkout develop && git pull && git merge main --no-edit
+    git push
+    ```
 
 3. Delete the release branch:
-`git branch -d release`
-`git push origin --delete release`
+
+    ```shell
+    git branch -d release`
+    git push origin --delete release`
+    ```
 
 ## Hotfix Release
 In case of a hotfix: 
+
 1. Start with the main branch
-`git checkout main && git pull`
+
+  ```shell
+  git checkout main && git pull
+  ```
 
 2. Create a release branch:
-`git checkout -b release`
-`git push --set-upstream origin release`
 
-3. Create a hotfix branch merging from release
-`git checkout release && git pull`
-`git checkout -b hotfix/xxxx`
+  ```shell
+  git checkout -b release
+  git push --set-upstream origin release
+  ```
+
+3. Create a hotfix branch merging from release:
+
+  ```shell
+  git checkout release && git pull
+  git checkout -b hotfix/xxxx
+  ```
 
 4. Create a pull request of the hotfix branch agains release.
 

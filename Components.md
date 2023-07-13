@@ -102,33 +102,105 @@ Buttons are clickable elements used to trigger actions
 Button is available in UIKit only for now. 
 
 ### ButtonUIView
-Parameters:
+Properties:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `text`: The button text.
-* `icon`: The button icon. `.none` by default.
-* `state`: The control state controls whether the button is enabled or disabled.
-* `variant`: Button variant sets the styling of the button.
-* `intentColor`: Button variant sets the intent and colors of the button.
+* `intent`: The button intent, e.g. primary, secondary.
+* `variant`: The button variant, e.g. filled, tinted.
+* `size`: The button size, e.g. medium, large.
+* `shape`: The button shape, e.g. pill, rounded.
+* `alignment`: The button content alignment, e.g. leadingIcon, trailingIcon.
+* `iconImage`: The optional button icon image.
+* `text`: The optional button text.
+* `attributedText`: The optional button attributed text.
+* `lineBreakMode`: The lineBreakMode button used by the text. *Default value is **byTruncatingTail**.*
+* `isEnabled`: The button state: enabled or not.
+* `delegate`: The delegate used to notify about some changed on button.
 
-## Example
+Published Properties:
+* `tapPublisher`: The tap publisher. Alternatively, you can set a delegate.
+* `touchCancelPublisher`: Publishes when a touch was cancelled (e.g. by the system).
+* `touchUpOutsidePublisher`: Publishes when a touch was started but the touch ended outside of the button view bounds.
+* `touchDownPublisher`: Publishes instantly when the button is touched down. **Warning**: This should not trigger a user action and should only be used for things like tracking.
 
-```
+## Initialization
+
+### UIKit
+
+There are five possibilities to initialize the button.
+
+```swift
+// Initialize a new button view with a text.
 let button = ButtonUIView(
-   theme: theme,
-   text: "Tap Me",
-   icon: .trailing(icon: UIImage(systemName: "trash")!),
-   state: .enabled,
-   variant: .filled,
-   intentColor: intent
+    theme: theme,
+    intent: .primary,
+    variant: .filled,
+    size: .medium,
+    shape: .rounded,
+    alignment: .leadingIcon,
+    text: "My Button",
+    isEnabled: true
 )
-view.addSubview(button)
-button.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16).isActive = true
-button.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -16).isActive = true
-button.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor).isActive = true
-button.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
 ```
 
-There's a `ButtonUIViewDelegate` with optional functions to recieve tap and touch events:
+```swift
+// Initialize a new button view with an attributed text.
+let button = ButtonUIView(
+    theme: theme,
+    intent: .primary,
+    variant: .filled,
+    size: .medium,
+    shape: .rounded,
+    alignment: .leadingIcon,
+    attributedText: NSAttributedString(string: "My Button"),
+    isEnabled: true
+)
+```
+
+```swift
+/// Initialize a new button view with an icon image.
+let button = ButtonUIView(
+    theme: theme,
+    intent: .primary,
+    variant: .filled,
+    size: .medium,
+    shape: .rounded,
+    alignment: .leadingIcon,
+    iconImage: UIImage(systemName: "checkmark"),
+    isEnabled: true
+)
+```
+
+```swift
+/// Initialize a new button view with an icon image and a text.
+let button = ButtonUIView(
+    theme: theme,
+    intent: .primary,
+    variant: .filled,
+    size: .medium,
+    shape: .rounded,
+    alignment: .leadingIcon,
+    iconImage: UIImage(systemName: "checkmark"),
+    text: "My Button",
+    isEnabled: true
+)
+```
+
+```swift
+/// Initialize a new button view with an icon image and an attributed text.
+let button = ButtonUIView(
+    theme: theme,
+    intent: .primary,
+    variant: .filled,
+    size: .medium,
+    shape: .rounded,
+    alignment: .leadingIcon,
+    iconImage: UIImage(systemName: "checkmark"),
+    attributedText: NSAttributedString(string: "My Button"),
+    isEnabled: true
+)
+```
+
+There's a `ButtonUIViewDelegate` with optional functions to receive tap and touch events:
 * `buttonWasTapped(ButtonUIView:)` - This is equivalent to receiving `button(button, didReceive: .touchUpInside)`.
 * `button(ButtonUIView:, didRecieve: ButtonTouchEvent)` - event is called when button recieves any of `ButtonTouchEvent`. 
 **Important note**: `buttonWasTapped()` is called as well.
@@ -161,7 +233,7 @@ Group view has next parameters:
 ## Examples
 ### CheckboxUIGroupView
 
-```
+```swift
 private var checkboxGroupLayout: CheckboxGroupLayout = .vertical
 
 private var items: [any CheckboxGroupItemProtocol] = [
@@ -208,7 +280,7 @@ groupView.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bo
 
 ### CheckboxGroupView
 
-```
+```swift
 let position: CheckboxPosition
 @State private var items: [any CheckboxGroupItemProtocol] = [
      CheckboxGroupItem(title: "Apple", id: "1", selectionState: .selected, state: .error(message: "An unknown error occured.")),
@@ -237,7 +309,7 @@ var body: some View {
 
 ### CheckboxUIView
 
-```
+```swift
 private var checkBoxSelectionState: CheckboxSelectionState = .unselected
 let checkedImage = UIImage(systemName: "checkmark")!.withRenderingMode(.alwaysTemplate)
 
@@ -268,7 +340,7 @@ checkbox.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bot
 
 ### CheckboxView
 
-```
+```swift
 @State private var selection: CheckboxSelectionState = .selected
 
 var body: some View {
@@ -305,7 +377,7 @@ Parameters:
 ## Examples
 ### ChipUIView
 
-```
+```swift
 let chip: ChipUIView = .init(
    theme: theme,
    intentColor: intent,
@@ -325,7 +397,7 @@ chip.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor).isActive = tr
 Chip has an optional action. If the action is given, the Chip will act like a button and have a pressed state.
 Component is also optional and not required for action to work.
 
-```
+```swift
 let icon = UIImage(imageLiteralResourceName: "alert")
 
 let chip = ChipUIView(theme: theme,
@@ -403,7 +475,7 @@ Group view has next parameters:
 ## Examples
 ### RadioButtonUIGroupView
 
-```
+```swift
 private lazy var radioButtonItems: [RadioButtonItem<String>] = [
         RadioButtonItem(id: "1",
                         label: "1 Lorem Ipsum is dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard"),
@@ -441,7 +513,7 @@ stackView.addArrangedSubview(groupView)
 
 ### RadioButtonGroupView
 
-```
+```swift
 @State var selectedID: Int = 1
 var body: some View {
     VStack {
@@ -473,7 +545,7 @@ var body: some View {
 ```
 
 ### RadioButtonUIView
-```
+```swift
 var selectedIdValue: String = ""
 var selectedId: Binding<String> = Binding<String>(
    get: {
@@ -495,7 +567,7 @@ stackView.addArrangedSubview(radioButton)
 
 ### RadioButtonView
 
-```
+```swift
 @State var selectedID: Int = 1
 
 var body: some View {
@@ -528,7 +600,7 @@ Tag is available both in UIKit and SwiftUI.
 ### TagUIView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `intentColor`: The intent of the tag, e.g. primary, secondary
+* `intent`: The intent of the tag, e.g. primary, secondary
 * `variant`: The tag variant, e.g. `outlined`, `filled`, `tinted`.
 * `iconImage`: An icon used in tag.
 * `text`: The text of the tag.
@@ -540,13 +612,13 @@ Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 
 Default values:
-* `intentColor`: `.primary`.
+* `intent`: `.primary`.
 * `variant`: `.filled`.
 * `iconImage`: `nil`.
 * `text`: `nil`.
 
 Modifiers:
-* `.intentColor(TagIntentColor) -> Self`.
+* `.intent(TagIntent) -> Self`.
 * `.variant(TagVariant) -> Self`.
 * `.text(String?) -> Self`.
 * `.iconImage(Image?) -> Self`.
@@ -557,13 +629,13 @@ Modifiers:
 ## Examples
 ### TagUIView
 
-```
+```swift
 let iconImage = UIImage(named: "tag_image") ?? UIImage()
 
 // Tag with both icon and text
 let fullTagView = TagUIView(
     theme: self.theme,
-    intentColor: .alert,
+    intent: .alert,
     variant: .tinted,
     iconImage: iconImage,
     text: self.itemViewModel.text
@@ -572,7 +644,7 @@ let fullTagView = TagUIView(
 // Tag with icon only
 let iconTagView = TagUIView(
     theme: self.theme,
-    intentColor: .danger,
+    intent: .danger,
     variant: .filled,
     iconImage: iconImage
 )
@@ -580,7 +652,7 @@ let iconTagView = TagUIView(
 // Tag with text only
 let textTagView = TagUIView(
     theme: self.theme,
-    intentColor: .info,
+    intent: .info,
     variant: .outlined,
     text: "Tag with text only"
 )
@@ -588,9 +660,9 @@ let textTagView = TagUIView(
 
 ### TagView
 
-```
+```swift
 TagView(theme: self.theme)
-    .intentColor(.neutral)
+    .intent(.neutral)
     .variant(.tinted)
     .iconImage(Image("checkbox"))
     .text("Tag with text only")
@@ -598,14 +670,14 @@ TagView(theme: self.theme)
                    label: "It's my first tag")
 
 TagView(theme: self.theme)
-    .intentColor(.secondary)
+    .intent(.secondary)
     .variant(.filled)
     .iconImage(Image("checkbox"))
     .accessibility(identifier: "MyTag1",
                    label: "It's my second tag")
 
 TagView(theme: self.theme)
-    .intentColor(.success)
+    .intent(.success)
     .variant(.outlined)
     .text("It's my third tag")
     .accessibility(identifier: "MyTag2",

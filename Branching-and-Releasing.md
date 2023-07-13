@@ -1,76 +1,36 @@
 # Branching 
 
-Git-Flow is the branching model used in this project.
-There are two main branches:
-- develop: this is the branch from which all feature branches are branched off. Once the feature is complete, it is merged back to develop.
-- main: this is the current released version.
+The master branch is `main`. This branch should always build and be deployable at any time.
+
+When starting a new component or feature create a new branch for that component using the naming convention: `feature\[Component Name]`.
+To avoid having very large PR's, single tasks of building a new component should be branched from this feature branch and the PR made against this feature branch. When the feature is complete, a PR of the feature branch should be created against main. The separate task branches of a feature need not be complete, but should compile and build. The task branches should have a similar name to the feature branch: `feature\[Component Name]\[Task name]`.
 
 ## Steps to Create a Regular Release
-1. Start with develop 
+1. Start with main
 
     ```shell
-    git checkout develop && git pull
+    git checkout main && git pull
     ```
 
-2. Create the release branch
+2. Create the release using [the release feature in github](https://github.com/adevinta/spark-ios/releases).
 
-    ```shell
-    git checkout -b release
-    git push --set-upstream origin release
-    ```
+## Steps to create a Hotfix Release
 
-Create the release using [the release feature in github](https://github.com/adevinta/spark-ios/releases).
+1. To create a hotfix, create a branch from the latest release tag:
 
-## Standard Release
-Once the release has completed, the release branch needs to be merged back to main:
+   ```shell
+   git checkout -b hotfix [Tag]  
+   ```
 
-1. Once the release is finished, merge the release back to main.
-
-    ```shell
-    git checkout release && git pull
-    git checkout main && git pull && git merge release --no-edit
-    git push
-    ```
-
-2. Merge main back to develop:
-
-    ```shell
-    git checkout develop && git pull && git merge main --no-edit
-    git push
-    ```
-
-3. Delete the release branch:
-
-    ```shell
-    git branch -d release`
-    git push origin --delete release`
-    ```
-
-## Hotfix Release
-In case of a hotfix: 
-
-1. Start with the main branch
+2. Create a sub-branch from the `hotfix` branch, 
 
   ```shell
-  git checkout main && git pull
+  git checkout hotfix && git pull
+  git checkout -b hotfix/[Hotfix name]
   ```
 
-2. Create a release branch:
+3. Create a PR from the branch that fixes the issue against the `hotfix` branch.
 
-  ```shell
-  git checkout -b release
-  git push --set-upstream origin release
-  ```
+4. Once the PR is merged, create the release from the hotfix branch. See [the release feature in github](https://github.com/adevinta/spark-ios/releases)
 
-3. Create a hotfix branch merging from release:
-
-  ```shell
-  git checkout release && git pull
-  git checkout -b hotfix/xxxx
-  ```
-
-4. Create a pull request of the hotfix branch agains release.
-
-5. Create the release as described above. 
-
-6. Merge release back to main, and main back to develop, as described above.
+5. When the hotfix release has been created, create a PR from the `hotfix` branch against `main` to integrate the hotfix back to `main`

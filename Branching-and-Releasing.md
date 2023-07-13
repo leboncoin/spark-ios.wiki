@@ -19,7 +19,7 @@ When the feature is complete, i.e. all the tasks are completed and the PRs have 
 
 2. Create the release using [the release feature in github](https://github.com/adevinta/spark-ios/releases).
 
-## Steps to create a Hotfix Release
+## Steps to Create a Hotfix Release
 
 1. To create a hotfix, create a branch from the latest release tag:
 

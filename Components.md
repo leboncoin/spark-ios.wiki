@@ -157,7 +157,7 @@ let button = ButtonUIView(
 ```
 
 ```swift
-/// Initialize a new button view with an icon image.
+// Initialize a new button view with an icon image.
 let button = ButtonUIView(
     theme: theme,
     intent: .primary,
@@ -171,7 +171,7 @@ let button = ButtonUIView(
 ```
 
 ```swift
-/// Initialize a new button view with an icon image and a text.
+// Initialize a new button view with an icon image and a text.
 let button = ButtonUIView(
     theme: theme,
     intent: .primary,
@@ -186,7 +186,7 @@ let button = ButtonUIView(
 ```
 
 ```swift
-/// Initialize a new button view with an icon image and an attributed text.
+// Initialize a new button view with an icon image and an attributed text.
 let button = ButtonUIView(
     theme: theme,
     intent: .primary,
@@ -590,6 +590,94 @@ var body: some View {
 # Spinner
 
 # Switch
+Component used when a simple choice (true/false) is needed in form.
+
+## Usage
+Switch is available in UIKit only for now. 
+
+### SwitchUIView
+Properties:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `isOn`: The switch value. True if the switch is on, false if not.
+* `alignment`: The switch content alignment, e.g. left (means switch on the left, text on the right), right (means switch on the right, text on the left).
+* `intent`: The switch intent, e.g. primary, secondary.
+* `isEnabled`: The switch state: enabled or not.
+* `images`: The optional switch images (composed of *on* and *off* state images).
+* `text`: The optional switch text.
+* `attributedText`: The optional switch attributed text.
+* `delegate`: The delegate used to notify about some changed on switch.
+
+Published Properties:
+* `isOnChangedPublisher`: The publisher used to notify when isOn value changed on switch.
+
+## Initialization
+
+### UIKit
+
+There are four possibilities to initialize the switch.
+
+```swift
+// Initialize a new switch view without images and with text.
+let switch = SwitchUIView(
+    theme: theme,
+    isOn: true,
+    alignment: .left,
+    intent: .primary,
+    isEnabled: true,
+    text: "My Switch"
+)
+```
+
+```swift
+// Initialize a new switch view without images and with attributedText.
+let switch = SwitchUIView(
+    theme: theme,
+    isOn: true,
+    alignment: .left,
+    intent: .primary,
+    isEnabled: true,
+    attributedText: NSAttributedString(string: "My switch")
+)
+```
+
+```swift
+// Initialize a new switch view with images and text.
+let switch = SwitchUIView(
+    isEnabled: true
+    theme: theme,
+    isOn: true,
+    alignment: .left,
+    intent: .primary,
+    isEnabled: true,
+    images: SwitchUIImages(
+        on: UIImage(systemName: "on"), 
+        off: UIImage(systemName: "off")
+    ),
+    text: "My Switch"
+)
+```
+
+```swift
+// Initialize a new switch view with images and attributed text.
+let switch = SwitchUIView(
+    isEnabled: true
+    theme: theme,
+    isOn: true,
+    alignment: .left,
+    intent: .primary,
+    isEnabled: true,
+    images: SwitchUIImages(
+        on: UIImage(systemName: "on"), 
+        off: UIImage(systemName: "off")
+    ),
+    attributedText: NSAttributedString(string: "My switch")
+)
+```
+
+There's a `SwitchUIViewDelegate` with optional function to receive tap events:
+* `switchDidChange(_ SwitchUIView:, isOn: Bool)` - Event is called when user tap on switch and sends the new isOn state.
+
+**Important note**: There is no action when the user tap on the text.
 
 # Tag
 Tags are used to label content and help users quickly recognize info about them: Categories, Status... Can be applied with different colors and designs that are associated with a content due to its characteristics: new content, unvisited content, featured content... Users can’t interact with Tags.

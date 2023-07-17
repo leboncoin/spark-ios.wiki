@@ -680,7 +680,7 @@ Initialization Parameters
 * `intent: SpinnerIntent`. The intent defining the color of the spinner. The default value is `primary`.
 * `spinnerSize: SpinnerSize`. The size of the spinner. The default value is `small`. 
 
-# SpinnerView Public Modifiers
+## SpinnerView Public Modifiers
 * `spinnerSize(_ spinnerSize: SpinnerSize)`. Change the spinner size of the view
 * `intent(_ intent: SpinnerIntent)`. Change the intent of the view.
 

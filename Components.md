@@ -212,7 +212,7 @@ The checkbox component is comprised of a box and label. If there is a group of c
 Checkboxes are available both in UIKit and SwiftUI. For standalone usage there are `CheckboxUIView` and `CheckboxView`. For group usage - `CheckboxUIGroupView` and `CheckboxGroupView`.
 
 ### CheckboxUIView/CheckboxView
-Checkbox has customisable parameters in initialization:
+Checkbox has customizable parameters in initialization:
 * `text`: The checkbox text.
 * `checkedImage`: The tick-checkbox image for checked-state.
 * `checkboxPosition`: Positions the checkbox on the leading or trailing edge of the view.
@@ -220,8 +220,17 @@ Checkbox has customisable parameters in initialization:
 * `state`: The control state describes whether the checkbox is enabled or disabled as well as options for displaying success and error messages. `.enabled` by default.
 * `selectionState`: `CheckboxSelectionState` is either selected, unselected or indeterminate.
 
+### CheckboxUIView Properties
+* `delegate: CheckboxUIViewDelegate`? An optional delegate which may be set to be notified of changes to the checkbox. The delegate may be used as an alternative to the publisher to be informed of state changes. 
+* `publisher: some Publisher<CheckboxSelectionState, Never>` All state changes to the checkbox will be published to the publisher. The publisher is an alternative to the delegate to be informed of state changes.
+* `text: String?` The label displayed to the checkbox.
+* `attributedText: NSAttributedString?` As an alternative to the text, an attributed text may be used for the label
+* `selectionState: CheckboxSelectionState`. The current selection state of the checkbox.
+* `state: SelectButtonState`. The control state of the checkbox (e.g. `.enabled` or `.disabled`).
+* `theme: Theme`. The current theme.
+
 ### CheckboxUIGroupView/CheckboxGroupView
-Group view has next parameters:
+Group view has the following parameters:
 * `title`: An optional group title displayed on top of the checkbox group.
 * `checkedImage`: The tick-checkbox image for checked-state.
 * `items`: An array containing of multiple `CheckboxGroupItemProtocol`. Each array item is used to render a single checkbox.
@@ -229,6 +238,13 @@ Group view has next parameters:
 * `checkboxPosition`: The checkbox is positioned on the leading or trailing edge of the view.
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `accessibilityIdentifierPrefix`: All checkbox-views are prefixed by this identifier followed by the `CheckboxGroupItemProtocol`-identifier.
+
+### CheckboxUIGroupView Properties
+* `delegate: CheckboxGroupUIViewDelegate?` An optional delegate CheckboxGroupUIViewDelegate` which may be set to retrieve changes to the checkboxes. A delegate may be used instead of the publisher.
+* `publisher: some Publisher<[any CheckboxGroupItemProtocol], Never>`. Changes to the checkbox group are published to the publisher. As an alternative to subscribing to the published changes, a delegate may be used.
+* `title: String?`. An optional title of the checkbox group displayed on top of the group. 
+* `layout: CheckboxGroupLayout`. The layout of the checkbox 
+* `checkboxPosition: CheckboxPosition`. The checkbox is positioned on the leading or trailing edge of the view.
 
 ## Examples
 ### CheckboxUIGroupView
@@ -253,14 +269,7 @@ private var items: [any CheckboxGroupItemProtocol] = [
 
 let groupView = CheckboxGroupUIView(
     checkedImage: checkedImage,
-    items: .init(
-        get: { [weak self] in
-            self?.items ?? []
-        },
-        set: { [weak self] in
-            self?.items = $0
-        }
-    ),
+    items: self.items,
     layout: self.checkboxGroupLayout,
     checkboxPosition: .left,
     theme: theme,
@@ -276,6 +285,11 @@ groupView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnch
 groupView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor).isActive = true
 groupView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8).isActive = true
 groupView.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
+
+groupView.publisher.sink { [weak self] changedItems in
+  // ...
+}
+.store(in: &self.subscriptions)
 ```
 
 ### CheckboxGroupView
@@ -318,14 +332,7 @@ let checkbox = CheckboxUIView(
     text: "Test",
     checkedImage: checkedImage,
     state: .enabled,
-    selectionState: .init(
-        get: { [weak self] in
-            return self?.checkBoxSelectionState ?? .indeterminate
-        },
-        set: { [weak self] in
-            self?.checkBoxSelectionState = $0
-        }
-    ),
+    selectionState: self.checkBoxSelectionState ,
     checkboxPosition: .left
 )
 checkbox.accessibilityIdentifier = "abcCheckbox"
@@ -336,6 +343,12 @@ checkbox.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAncho
 checkbox.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor).isActive = true
 checkbox.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor).isActive = true
 checkbox.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
+
+checkbox.publisher.sink { [weak self] changeState in
+   // ...
+}
+.store(in: &self.subscriptions)
+
 ```
 
 ### CheckboxView
@@ -454,23 +467,55 @@ chip.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor).isActive = tr
 Component used when only one choice may be selected in a series of options.
 
 ## Usage
-Radio buttons are available both in UIKit and SwiftUI. For standalone usage there are `RadioButtonUIView` and `RadioButtonView`. For grouped usage - `RadioButtonUIGroupView` and `RadioButtonGroupView`.
+Radio buttons are available both in UIKit and SwiftUI. It is possible to create a standalone radio button with  `RadioButtonUIView` and `RadioButtonView`, but it is not advised since radio buttons really only have a value in a group. 
+For grouped usage - `RadioButtonUIGroupView` and `RadioButtonGroupView`.
 
 ### RadioButtonUIView/RadioButtonView
-Radio button has customisable parameters in initialization:
+Radio button has customizable parameters in initialization:
 * `theme`: The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `id`: A unique ID identifing the value of the item
+* `id`: A unique ID identifying the value of the item
 * `label`: A text describing the value
-* `selectedID`: A binding to which the id of the radio button will be assigned when selected.
-* `state`: The current state, default value is `.enabled`
-* `labelPosition `: `RadioButtonLabelPosition ` is either left or right. `.right` by default
+* `selectedID: Binding<ID>`: A binding to which the id of the radio button will be assigned when selected.
+* `state: RadioButtonGroupState` The current state, default value is `.enabled`
+* `labelPosition; RadioButtonLabelPosition ` is either left or right. `.right` by default
 
-### RadioButtonUIGroupView/RadioButtonGroupView
-Group view has next parameters:
+### RadioButtonUIView Properties
+* `theme: Theme`. The general theme
+* `groupState: RadioButtonGroupState`. The current groupState 
+* `label: NSAttributedString`. The label of radio button 
+* `labelPosition: RadioButtonLabelPosition`. The label position, right of left of the toggle.
+
+### RadioButtonUIGroupView
+Group view has the following parameters:
 * `theme`: The theme defining colors and layout options.
 * `title`: An option string. The title is rendered above the radio button items, if it is not empty.
 * `selectedID`: a binding to the selected value.
 * `items`: A list of `RadioButtonItem` — simple struct for defining radio buttons.
+
+### RadioButtonUIGroupView Initialization 
+Parameters:
+* `theme: Theme`. The current theme.
+* `title: String?`. An option title of the radio button group. 
+* `selectedID: ID`. The current selected value of the radio button group.
+* `items: [RadioButtonUIItem]`. A list which represents each item in the radio button group.
+* `radioButtonLabelPosition: RadioButtonLabelPosition`. The position of the label in each radio button item according to the toggle. The default value is, that the label is to the `right` of the toggle.
+* `groupLayout: RadioButtonGroupLayout`. The layout of the items within the group. These can be `horizontal` or `vertical`. The defalt is `vertical`.
+* `state: RadioButtonGroupState`. The state of the radio button group, e.g. `enabled`, `disabled` ...
+
+### RadioButtonUIGroupView Properties
+    /// All the items `RadioButtonUIItem` of the radio button group
+* items: [RadioButtonUIItem<ID>]. All the items `RadioButtonUIItem` of the radio button group
+* `title: String?`. An optional title of the radio button group
+* `supplementaryText: String?`. An optional supplementary text of the radio button group rendered at the bottom of the group. This is NOT well defined for the states `enabled` and `disabled`.
+* `state: RadioButtonGroupState`. The current state `RadioButtonGroupState` of the items within the group, e.g. `enabled`. {
+* `selectedID: ID`. The current selected ID. 
+* `theme: Theme`. The current theme
+* `radioButtonLabelPosition: RadioButtonLabelPosition`,  The label position `RadioButtonLabelPosition` according to the toggle, either `left` or `right`. The default value is `left`. 
+* `groupLayout: RadioButtonGroupLayout`. The group layout `RadioButtonGroupLayout` of the radio buttons, either `horizontal` or `vertical`. The default is `vertical`. 
+* `delegate: (any RadioButtonUIGroupViewDelegate)?`. A delegate which can be set, to be notified of the changed selected item of the radio button. An alternative is to subscribe to the `publisher`.
+* `publisher: some Publisher<ID, Never>.` A change of the selected item will be published. This is an alternative method to the `delegate` of being notified of changes to the selected item.
+* `accessibilityIdentifier: String.` Set the accessibilityIdentifier. This identifier will be used as the accessibility identifier prefix of each radio button item, the suffix of that accessibility identifier being the index of the item within it's array.
+
 
 ## Examples
 ### RadioButtonUIGroupView

@@ -537,7 +537,6 @@ Parameters:
 * `state: RadioButtonGroupState`. The state of the radio button group, e.g. `enabled`, `disabled` ...
 
 ### RadioButtonUIGroupView Properties
-    /// All the items `RadioButtonUIItem` of the radio button group
 * items: [RadioButtonUIItem<ID>]. All the items `RadioButtonUIItem` of the radio button group
 * `title: String?`. An optional title of the radio button group
 * `supplementaryText: String?`. An optional supplementary text of the radio button group rendered at the bottom of the group. This is NOT well defined for the states `enabled` and `disabled`.
@@ -546,7 +545,7 @@ Parameters:
 * `theme: Theme`. The current theme
 * `radioButtonLabelPosition: RadioButtonLabelPosition`,  The label position `RadioButtonLabelPosition` according to the toggle, either `left` or `right`. The default value is `left`. 
 * `groupLayout: RadioButtonGroupLayout`. The group layout `RadioButtonGroupLayout` of the radio buttons, either `horizontal` or `vertical`. The default is `vertical`. 
-* `delegate: (any RadioButtonUIGroupViewDelegate)?`. A delegate which can be set, to be notified of the changed selected item of the radio button. An alternative is to subscribe to the `publisher`.
+* `delegate: (some RadioButtonUIGroupViewDelegate)?`. A delegate which can be set, to be notified of the changed selected item of the radio button. An alternative is to subscribe to the `publisher`.
 * `publisher: some Publisher<ID, Never>.` A change of the selected item will be published. This is an alternative method to the `delegate` of being notified of changes to the selected item.
 * `accessibilityIdentifier: String.` Set the accessibilityIdentifier. This identifier will be used as the accessibility identifier prefix of each radio button item, the suffix of that accessibility identifier being the index of the item within it's array.
 
@@ -667,6 +666,24 @@ var body: some View {
 # Snack bar / Toast
 
 # Spinner
+The spinner is an indeterminate animated semi circle which can have two distinct sizes.
+The spinner has both an implementation for UIKit and SwiftUI.
+
+## SpinnerView/SpinnerUIView Initialization
+Initialization Parameters
+* `theme: Theme` The general theme.
+* `intent: SpinnerIntent`. The intent defining the color of the spinner. The default value is `primary`.
+* `spinnerSize: SpinnerSize`. The size of the spinner. The default value is `small`. 
+
+## SpinnerUIView Public Properties
+* `theme: Theme` The general theme.
+* `intent: SpinnerIntent`. The intent defining the color of the spinner. The default value is `primary`.
+* `spinnerSize: SpinnerSize`. The size of the spinner. The default value is `small`. 
+
+# SpinnerView Public Modifiers
+* `spinnerSize(_ spinnerSize: SpinnerSize)`. Change the spinner size of the view
+* `intent(_ intent: SpinnerIntent)`. Change the intent of the view.
+
 
 # Switch
 Component used when a simple choice (true/false) is needed in form.

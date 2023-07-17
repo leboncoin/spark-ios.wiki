@@ -211,7 +211,10 @@ The checkbox component is comprised of a box and label. If there is a group of c
 ## Usage
 Checkboxes are available both in UIKit and SwiftUI. For standalone usage there are `CheckboxUIView` and `CheckboxView`. For group usage - `CheckboxUIGroupView` and `CheckboxGroupView`.
 
-### CheckboxUIView/CheckboxView
+## CheckboxView SwiftUI
+The SwiftUI component of the checkbox.
+
+### CheckboxView Initializer
 Checkbox has customizable parameters in initialization:
 * `text`: The checkbox text.
 * `checkedImage`: The tick-checkbox image for checked-state.
@@ -219,6 +222,20 @@ Checkbox has customizable parameters in initialization:
 * `theme`: The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `state`: The control state describes whether the checkbox is enabled or disabled as well as options for displaying success and error messages. `.enabled` by default.
 * `selectionState`: `CheckboxSelectionState` is either selected, unselected or indeterminate.
+
+## CheckboxUIView UIKit
+The UIKit component of the checkbox.
+
+### CheckboxUIView Initializer
+Checkbox has customizable parameters in initialization:
+* `theme`: The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `text: String`: The checkbox text.
+* `attributedText: NSAttributedString`. An alternative attributed text to the plain text label of the checkbox.
+* `checkedImage: UIImage`: The tick-checkbox image for checked-state.
+
+* `state: SelectButtonState`: The control state describes whether the checkbox is enabled or disabled as well as options for displaying success and error messages. `.enabled` by default.
+* `selectionState: CheckboxSelectionState`: `CheckboxSelectionState` is either selected, unselected or indeterminate.
+* `checkboxPosition: CheckboxPosition`: Positions the checkbox on the leading or trailing edge of the view.
 
 ### CheckboxUIView Properties
 * `delegate: CheckboxUIViewDelegate`? An optional delegate which may be set to be notified of changes to the checkbox. The delegate may be used as an alternative to the publisher to be informed of state changes. 
@@ -229,7 +246,24 @@ Checkbox has customizable parameters in initialization:
 * `state: SelectButtonState`. The control state of the checkbox (e.g. `.enabled` or `.disabled`).
 * `theme: Theme`. The current theme.
 
-### CheckboxUIGroupView/CheckboxGroupView
+# Checkbox Group
+
+## CheckboxGroupView SwiftUI
+A SwiftUI implementation of the check box group
+
+### CheckboxGroupView Initialization
+Group view has the following parameters:
+* `title`: An optional group title displayed on top of the checkbox group.
+* `checkedImage`: The tick-checkbox image for checked-state.
+* `items`: An array containing of multiple `CheckboxGroupItemProtocol`. Each array item is used to render a single checkbox.
+* `layout`: The layout of the group can be horizontal or vertical.
+* `checkboxPosition`: The checkbox is positioned on the leading or trailing edge of the view.
+* `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `accessibilityIdentifierPrefix`: All checkbox-views are prefixed by this identifier followed by the `CheckboxGroupItemProtocol`-identifier.
+
+## CheckboxUIGroupView UIKit
+A UIKit implementation of the check box group.
+### CheckboxUIGroupView Initialization
 Group view has the following parameters:
 * `title`: An optional group title displayed on top of the checkbox group.
 * `checkedImage`: The tick-checkbox image for checked-state.

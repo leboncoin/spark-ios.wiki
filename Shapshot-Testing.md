@@ -9,7 +9,7 @@ The snapshots need to be added as a github submodule.
 After cloning the spark-ios repository, switch to the root folder of the project
 
 ```shell
-cd dpark-ios
+cd spark-ios
 ```
 
 and create the submodle:

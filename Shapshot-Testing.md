@@ -20,9 +20,11 @@ git submodule add -f git@github.com:adevinta/spark-ios-snapshots.git spark-ios-s
 
 ## Feature Creation and Pull Requests
 When working on a feature branch that generates snapshots, create a branch on the spark-ios-snapshots repository with the exact same name. 
-The build of a Pull Request will check for snapshots in a branch with the exact same name in the spark-ios-snapshots repository.
+When create a pull request for the feature, also create a pull request for the snapshots. Please add a link of the snapshots pull request to the description of the feature pull request.
 
-Only merge the snapshots to main just before merging the pull request to main.
+The pull request build will check for snapshots in a branch with the exact same name as the feature branch in the spark-ios-snapshots repository.
+
+Only merge the snapshots to main immediately before merging the pull request to main. Merging snapshots to main can break the tests of the main branch, that is why both branches should be merged at almost the same time.
 
 ## Unit Tests
 In Spark, all unit tests are kept in the same folder as the files that they test. The test needs to be added to the test target and not the main target.

@@ -18,6 +18,12 @@ When the feature is complete, i.e. all the tasks are completed and the PRs have 
     ```
 
 2. Create the release using [the release feature in github](https://github.com/adevinta/spark-ios/releases).
+> 1. Click on **Draft a new release**
+> 2. Click on **Choose a tag** a create a new tag*** X.Y.Z
+> 3. Click on **Generate release note** 
+> 4. Check only on **Set as the latest release** case and uncheck the others
+> 5. Final step, click on **Publish release**
+
 
 ## Steps to Create a Hotfix Release
 

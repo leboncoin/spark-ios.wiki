@@ -10,7 +10,7 @@ Badge is available both in UIKit and SwiftUI. There are `BadgeUIView` and `Badge
 ### BadgeUIView
 **Parameters**:
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `intent`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `primary`, `secondary`, `success`. Colors for badge are set based on these types.
+* `intent`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `main`, `support`, `success`. Colors for badge are set based on these types.
 * `size`: `.normal` by default. Also `.small` is available.
 * `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
 * `format`: `BadgeFormat` property that determines text appearance. Available formats are: 
@@ -46,10 +46,10 @@ There are modifiers for Badge:
 ## Examples
 ### BadgeUIView
 
-```
+```swift
 let badgeView = BadgeUIView(
     theme: self.theme,
-    intent: .primary,
+    intent: .main,
     size: .normal,
     value: 22,
     format: .overflowCounter(maxValue: 20)
@@ -74,7 +74,7 @@ NSLayoutConstraint.activate([
 
 ### BadgeView
 
-```
+```swift
 @State var badgeValue: Int? = 3
 @State var isBorderVisible: Bool = true
 @State var format: BadgeFormat = .overflowCounter(maxValue: 10)
@@ -84,7 +84,7 @@ var body: some View {
         Text("Messages")
         BadgeView(
             theme: self.theme,
-            intent: .primary,
+            intent: .main,
             value: badgeValue
         )
         .format(format)
@@ -104,7 +104,7 @@ Button is available in UIKit only for now.
 ### ButtonUIView
 Properties:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `intent`: The button intent, e.g. primary, secondary.
+* `intent`: The button intent, e.g. main, support.
 * `variant`: The button variant, e.g. filled, tinted.
 * `size`: The button size, e.g. medium, large.
 * `shape`: The button shape, e.g. pill, rounded.
@@ -132,7 +132,7 @@ There are five possibilities to initialize the button.
 // Initialize a new button view with a text.
 let button = ButtonUIView(
     theme: theme,
-    intent: .primary,
+    intent: .main,
     variant: .filled,
     size: .medium,
     shape: .rounded,
@@ -146,7 +146,7 @@ let button = ButtonUIView(
 // Initialize a new button view with an attributed text.
 let button = ButtonUIView(
     theme: theme,
-    intent: .primary,
+    intent: .main,
     variant: .filled,
     size: .medium,
     shape: .rounded,
@@ -160,7 +160,7 @@ let button = ButtonUIView(
 // Initialize a new button view with an icon image.
 let button = ButtonUIView(
     theme: theme,
-    intent: .primary,
+    intent: .main,
     variant: .filled,
     size: .medium,
     shape: .rounded,
@@ -174,7 +174,7 @@ let button = ButtonUIView(
 // Initialize a new button view with an icon image and a text.
 let button = ButtonUIView(
     theme: theme,
-    intent: .primary,
+    intent: .main,
     variant: .filled,
     size: .medium,
     shape: .rounded,
@@ -189,7 +189,7 @@ let button = ButtonUIView(
 // Initialize a new button view with an icon image and an attributed text.
 let button = ButtonUIView(
     theme: theme,
-    intent: .primary,
+    intent: .main,
     variant: .filled,
     size: .medium,
     shape: .rounded,
@@ -382,7 +382,6 @@ checkbox.publisher.sink { [weak self] changeState in
    // ...
 }
 .store(in: &self.subscriptions)
-
 ```
 
 ### CheckboxView
@@ -414,7 +413,7 @@ Chip is available in UIKit only for now.
 ### ChipUIView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `intentColor`: The intent of the chip, e.g. primary, secondary
+* `intentColor`: The intent of the chip, e.g. main, support
 * `variant`: The chip variant, e.g. outlined, filled.
 * `text`: The text label.
 * `iconImage`: An icon used in chip.
@@ -448,7 +447,7 @@ Component is also optional and not required for action to work.
 let icon = UIImage(imageLiteralResourceName: "alert")
 
 let chip = ChipUIView(theme: theme,
-              intentColor: .primary,
+              intentColor: .main,
               variant: .filled,
                   label: "Not selected",
                   iconImage: icon)
@@ -672,12 +671,12 @@ The spinner has both an implementation for UIKit and SwiftUI.
 ## SpinnerView/SpinnerUIView Initialization
 Initialization Parameters
 * `theme: Theme` The general theme.
-* `intent: SpinnerIntent`. The intent defining the color of the spinner. The default value is `primary`.
+* `intent: SpinnerIntent`. The intent defining the color of the spinner. The default value is `main`.
 * `spinnerSize: SpinnerSize`. The size of the spinner. The default value is `small`. 
 
 ## SpinnerUIView Public Properties
 * `theme: Theme` The general theme.
-* `intent: SpinnerIntent`. The intent defining the color of the spinner. The default value is `primary`.
+* `intent: SpinnerIntent`. The intent defining the color of the spinner. The default value is `main`.
 * `spinnerSize: SpinnerSize`. The size of the spinner. The default value is `small`. 
 
 ## SpinnerView Public Modifiers
@@ -696,7 +695,7 @@ Properties:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `isOn`: The switch value. True if the switch is on, false if not.
 * `alignment`: The switch content alignment, e.g. left (means switch on the left, text on the right), right (means switch on the right, text on the left).
-* `intent`: The switch intent, e.g. primary, secondary.
+* `intent`: The switch intent, e.g. main, support.
 * `isEnabled`: The switch state: enabled or not.
 * `images`: The optional switch images (composed of *on* and *off* state images).
 * `text`: The optional switch text.
@@ -718,7 +717,7 @@ let switch = SwitchUIView(
     theme: theme,
     isOn: true,
     alignment: .left,
-    intent: .primary,
+    intent: .main,
     isEnabled: true,
     text: "My Switch"
 )
@@ -730,7 +729,7 @@ let switch = SwitchUIView(
     theme: theme,
     isOn: true,
     alignment: .left,
-    intent: .primary,
+    intent: .main,
     isEnabled: true,
     attributedText: NSAttributedString(string: "My switch")
 )
@@ -743,7 +742,7 @@ let switch = SwitchUIView(
     theme: theme,
     isOn: true,
     alignment: .left,
-    intent: .primary,
+    intent: .main,
     isEnabled: true,
     images: SwitchUIImages(
         on: UIImage(systemName: "on"), 
@@ -760,7 +759,7 @@ let switch = SwitchUIView(
     theme: theme,
     isOn: true,
     alignment: .left,
-    intent: .primary,
+    intent: .main,
     isEnabled: true,
     images: SwitchUIImages(
         on: UIImage(systemName: "on"), 
@@ -784,7 +783,7 @@ Tag is available both in UIKit and SwiftUI.
 ### TagUIView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `intent`: The intent of the tag, e.g. primary, secondary
+* `intent`: The intent of the tag, e.g. main, support
 * `variant`: The tag variant, e.g. `outlined`, `filled`, `tinted`.
 * `iconImage`: An icon used in tag.
 * `text`: The text of the tag.
@@ -796,7 +795,7 @@ Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 
 Default values:
-* `intent`: `.primary`.
+* `intent`: `.main`.
 * `variant`: `.filled`.
 * `iconImage`: `nil`.
 * `text`: `nil`.
@@ -854,7 +853,7 @@ TagView(theme: self.theme)
                    label: "It's my first tag")
 
 TagView(theme: self.theme)
-    .intent(.secondary)
+    .intent(.support)
     .variant(.filled)
     .iconImage(Image("checkbox"))
     .accessibility(identifier: "MyTag1",

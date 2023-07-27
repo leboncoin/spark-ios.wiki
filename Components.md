@@ -482,6 +482,39 @@ chip.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor).isActive = tr
 
 # Dropdown menu
 
+# Icon
+A small graphical representation that is used to visually represent an action or feature.
+
+## Usage
+Icon is currently only available on UIKit.
+
+### IconUIView
+Parameters:
+* `iconImage`: The image to present.
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The intent of icon, e.g. alert, neutral
+* `size`: The size of icon, e.g. small, large
+
+## Examples
+### IconUIView
+
+```swift
+let icon = IconUIView(
+  iconImage: UIImage(systemName: "lock.circle"),
+  theme: theme,
+  intent: intent,
+  size: .small
+)
+
+view.addSubview(icon)
+NSLayoutConstraint.activate([
+  icon.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+  icon.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+  icon.topAnchor.constraint(equalTo: view.topAnchor),
+  icon.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+])
+```
+
 # Icon Button
 
 # Image

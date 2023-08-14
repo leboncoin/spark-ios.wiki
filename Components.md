@@ -10,7 +10,7 @@ Badge is available both in UIKit and SwiftUI. There are `BadgeUIView` and `Badge
 ### BadgeUIView
 **Parameters**:
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `intent`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `main`, `support`, `success`. Colors for badge are set based on these types.
+* `intent`: property of `BadgeIntentType`. There are different intent types available, such as: `alert`, `danger`, `info`, `neutral`, `main`, `support`, `success`, `accent`, and `basic`. Colors for badge are set based on these types.
 * `size`: `.normal` by default. Also `.small` is available.
 * `value`: `Int?` value that would be shown on the Badge. Pass `nil` to show empty circle.
 * `format`: `BadgeFormat` property that determines text appearance. Available formats are: 
@@ -596,13 +596,19 @@ private lazy var radioButtonItems: [RadioButtonItem<String>] = [
                         label: "3 Radio button / Disabled",
                         state: .disabled),
         RadioButtonItem(id: "4",
-                        label: "4 Radio button / Error",
-                        state: .error(message: "Error")),
+                        label: "4 Radio button / Accent",
+                        state: .accent),
         RadioButtonItem(id: "5",
-                        label: "5 Radio button / Success",
-                        state: .success(message: "Success")),
+                        label: "5 Radio button / Basic",
+                        state: .basic),
         RadioButtonItem(id: "6",
-                        label: "6 Radio button / Warning",
+                        label: "6 Radio button / Error",
+                        state: .error(message: "Error")),
+        RadioButtonItem(id: "7",
+                        label: "7 Radio button / Success",
+                        state: .success(message: "Success")),
+        RadioButtonItem(id: "8",
+                        label: "8 Radio button / Warning",
                         state: .warning(message: "Warning")),
 ]
 
@@ -638,16 +644,22 @@ var body: some View {
                                 label: "2 Radio button / Enabled",
                                 state: .enabled),
                 RadioButtonItem(id: 3,
-                                label: "3 Radio button / Disabed",
+                                label: "3 Radio button / Disabled",
                                 state: .disabled),
                 RadioButtonItem(id: 4,
-                                label: "4 Radio button / Error",
-                                state: .error(message: "Error")),
+                                label: "4 Radio button / Accent",
+                                state: .accent),
                 RadioButtonItem(id: 5,
-                                label: "5 Radio button / Success",
-                                state: .success(message: "Success")),
+                                label: "5 Radio button / Basic",
+                                state: .basic),
                 RadioButtonItem(id: 6,
-                                label: "6 Radio button / Warning",
+                                label: "6 Radio button / Error",
+                                state: .error(message: "Error")),
+                RadioButtonItem(id: 7,
+                                label: "7 Radio button / Success",
+                                state: .success(message: "Success")),
+                RadioButtonItem(id: 8,
+                                label: "8 Radio button / Warning",
                                 state: .warning(message: "Warning")),
             ])
     }

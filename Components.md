@@ -486,7 +486,7 @@ chip.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor).isActive = tr
 A small graphical representation that is used to visually represent an action or feature.
 
 ## Usage
-Icon is currently only available on UIKit.
+Icon is available on UIKit and SwiftUI.
 
 ### IconUIView
 Parameters:
@@ -494,6 +494,13 @@ Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `intent`: The intent of icon, e.g. alert, neutral
 * `size`: The size of icon, e.g. small, large
+
+### IconView
+Parameters:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The intent of icon, e.g. alert, neutral
+* `size`: The size of icon, e.g. small, large
+* `iconImage`: The image to present.
 
 ## Examples
 ### IconUIView
@@ -513,6 +520,18 @@ NSLayoutConstraint.activate([
   icon.topAnchor.constraint(equalTo: view.topAnchor),
   icon.bottomAnchor.constraint(equalTo: view.bottomAnchor)
 ])
+```
+
+### IconView
+```swift
+var body: some View {
+    IconView(
+        theme: SparkTheme.shared,
+        intent: self.intent,
+        size: self.size,
+        iconImage: Image("lock.circle")
+    )
+}
 ```
 
 # Icon Button

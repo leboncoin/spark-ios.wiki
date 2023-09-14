@@ -838,6 +838,62 @@ There's a `SwitchUIViewDelegate` with optional function to receive tap events:
 
 **Important note**: There is no action when the user tap on the text.
 
+# Tabs
+Tabs are the same as Segmented controls in UIKit. They have a list of horizontal items, each of which may be selected. Each tab element may have an icon, a title and a badge. Elements in the tab may be equally spaced to occupy the full width of the view. If the view is not wide enough to each tab, it will automatically become scrollable.
+
+## Usage
+The tab is available in both UIKit and SwiftUI
+
+### TabUIView
+
+A tab can be initialized with just titles
+Parameters:
+* `theme`: Theme, the current theme to be used with the component.
+* `intent`: TabIntent, intent on which colors will be base. The default value is `.basic`
+* `tabSize`: TabSize, the size of the tabs. The default value is  = `.md`.
+* `titles`: [String], a list of titles.
+* `apportionsSegmentWidthsByContent`: Bool, determines whether each tab size is to depend on it's content or the space available. The default value is `false`.
+
+Or it can be initialized with just images
+Parameters:
+* `theme`: Theme, the current theme to be used with the component.
+* `intent`: TabIntent, intent on which colors will be base. The default value is `.basic`
+* `tabSize`: TabSize, the size of the tabs. The default value is  = `.md`.
+* `icons`: [Image], a list of icons.
+* `apportionsSegmentWidthsByContent`: Bool, determines whether each tab size is to depend on it's content or the space available. The default value is `false`.
+
+Or it can be initialized with content which contains both image and title
+Parameters:
+* `theme`: Theme, the current theme to be used with the component.
+* `intent`: TabIntent, intent on which colors will be base. The default value is `.basic`
+* `tabSize`: TabSize, the size of the tabs. The default value is  = `.md`.
+* `content`: [TabItemUIContent], a list of content.
+* `apportionsSegmentWidthsByContent`: Bool, determines whether each tab size is to depend on it's content or the space available. The default value is `false`.
+
+Tag control:
+
+* `badgeForSegment(at index: Int) -> UIView?` - Return a badge of the specified tab.
+* `actionForSegment(at index: Int) -> UIAction?` - Return the action of a specific tab or segment.
+* `setAction(_ action: UIAction, forSegmentAt index: Int)` - Set an action for the tab at the given index. This will be call, when the tab is tapped.
+* `numberOfSegments: Int` - The number of tabs
+* `segment(at index: Int) -> TabItemUIView?` - Return the tab at the given index
+* `addSegment(with icon: UIImage, animated: Bool = false)` - Add a new tab
+* `addSegment(with title: String, animated: Bool = false)` - Add a new tab
+* `addSegment(withImage icon: UIImage, andTitle title: String, animated: Bool = false)` - Add a new tab
+* `insertSegment(with icon: UIImage, at index: Int, animated: Bool = false)` - Insert a new tab.
+* `insertSegment(with title: String, at index: Int, animated: Bool = false)` - Insert a new tab.
+* `insertSegment(withImage icon: UIImage, andTitle title: String, at index: Int, animated: Bool = false)` - Insert a new tab.
+* `setSegments(withImages icons: [UIImage])` - Update all content.
+* `setSegments(withTitles titles: [String])` - Update all content.
+* `setSegments(withContent content: [TabUIItemContent])` - Update all content.
+* `setEnabled(_ isEnabled: Bool, at index: Int, animated: Bool = false)` - Enable a tab.
+* `isEnabledForSegment(at index: Int) -> Bool` - Returns whether the given segment is enabled or not.
+* `removeAllSegments()` - Remove all segments.
+* `removeSegment(at index: Int, animated: Bool)` - Remove the segment at the given index.
+* `selectedSegmentIndex: Int` - Set/Get the current selected tab.
+* `scrollToSelectedSegement(animated: Bool)` - Scroll to selected tab.
+
+
 # Tag
 Tags are used to label content and help users quickly recognize info about them: Categories, Status... Can be applied with different colors and designs that are associated with a content due to its characteristics: new content, unvisited content, featured content... Users can’t interact with Tags.
 

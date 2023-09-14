@@ -844,7 +844,7 @@ Tabs are the same as Segmented controls in UIKit. They have a list of horizontal
 ## Usage
 The tab is available in both UIKit and SwiftUI
 
-### TabUIView
+### TabUIView (UIKit)
 
 A tab can be initialized with just titles
 Parameters:
@@ -870,7 +870,13 @@ Parameters:
 * `content`: [TabItemUIContent], a list of content.
 * `apportionsSegmentWidthsByContent`: Bool, determines whether each tab size is to depend on it's content or the space available. The default value is `false`.
 
-Tag control:
+Retrieving Tab changes:
+
+* `publisher: some Publisher<Int, Never>` - Tab selection changes are published to the publisher. The index of the new selected tab is published.
+* `delegate: TabUIViewDelegate?` - It is possible to set a delegate, to be notified of tab changes.
+* It is possible to set an action for `valueChanged` which will be triggered when a tab changes.
+
+Tab control:
 
 * `badgeForSegment(at index: Int) -> UIView?` - Return a badge of the specified tab.
 * `actionForSegment(at index: Int) -> UIAction?` - Return the action of a specific tab or segment.
@@ -892,6 +898,39 @@ Tag control:
 * `removeSegment(at index: Int, animated: Bool)` - Remove the segment at the given index.
 * `selectedSegmentIndex: Int` - Set/Get the current selected tab.
 * `scrollToSelectedSegement(animated: Bool)` - Scroll to selected tab.
+
+### TabView (SwiftUI)
+
+Initialization with just titles
+Parameters
+* `theme: Theme` - The current theme
+* `intent: TabIntent = .basic` - The intent, default is basic
+* `tabSize: TabSize = .md` - The tab size, the default is medium.
+* `titles: [String]` - The titles of the tabs.
+* `selectedIndex: Binding<Int>` - The current selected tab
+
+Initialization with just images
+Parameters
+* `theme: Theme`
+* `intent: TabIntent = .basic`
+* `tabSize: TabSize = .md`
+* `icons: [Image]`
+* `selectedIndex: Binding<Int>`
+
+Initialization with images and titles
+* `theme: Theme`
+* `intent: TabIntent = .basic`
+* `tabSize: TabSize = .md`
+* `content: [TabItemContent]`
+* `selectedIndex: Binding<Int>`
+
+View Modifiers
+* `apportionsSegmentWidthsByContent(_ value: Bool)` - indicate whether width of the tabs should calculated ba the content 
+* `disabled(_ disabled: Bool, index: Int)` - enable/disable a specific tab
+* `disabled(_ disabled: Bool)` - enable/disable all tabs
+* `selected(index: Int)` - set the selected tab
+* `content(_ content: [TabItemContent])` - change the content of the tab
+* `badge(_ badge: BadgeView?, index: Int)` - set a badge on a tab
 
 
 # Tag

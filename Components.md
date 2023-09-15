@@ -4,6 +4,9 @@
 # Badge
 A badge is a visual indicator for numeric values such as tallies and scores.
 
+## Specifications
+The badge specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/8711ec-badge).
+
 ## Usage
 Badge is available both in UIKit and SwiftUI. There are `BadgeUIView` and `BadgeView`. 
 
@@ -97,6 +100,10 @@ var body: some View {
 
 # Button
 Buttons are clickable elements used to trigger actions
+
+## Specifications
+The button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/34b742-button).
+The icon button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/2352e9-icon-button/t/557b39).
 
 ## Usage
 Button is available in UIKit only for now. 
@@ -207,6 +214,9 @@ There's a `ButtonUIViewDelegate` with optional functions to receive tap and touc
 
 # Checkbox
 The checkbox component is comprised of a box and label. If there is a group of checkboxes, a group label can be added.
+
+## Specifications
+The checkbox specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox).
 
 ## Usage
 Checkboxes are available both in UIKit and SwiftUI. For standalone usage there are `CheckboxUIView` and `CheckboxView`. For group usage - `CheckboxUIGroupView` and `CheckboxGroupView`.
@@ -407,6 +417,9 @@ var body: some View {
 # Chip
 Chips help users quickly recognize an important information that has been entered by them, trigger actions, make selections, or filter content.
 
+## Specifications
+The chip specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/17568d-chip).
+
 ## Usage
 Chip is available in UIKit only for now. 
 
@@ -485,6 +498,9 @@ chip.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor).isActive = tr
 # Icon
 A small graphical representation that is used to visually represent an action or feature.
 
+## Specifications
+The icon specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/11373f-icon).
+
 ## Usage
 Icon is available on UIKit and SwiftUI.
 
@@ -536,6 +552,11 @@ var body: some View {
 
 # Icon Button
 
+This component is integrated directly on the [Button](https://github.com/adevinta/spark-ios/wiki/Components#usage-1)
+
+## Specifications
+The icon button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/2352e9-icon-button/t/557b39).
+
 # Image
 
 # Label
@@ -550,6 +571,9 @@ var body: some View {
 
 # Radio-button
 Component used when only one choice may be selected in a series of options.
+
+## Specifications
+The radio button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/98058f-radio-button).
 
 ## Usage
 Radio buttons are available both in UIKit and SwiftUI. It is possible to create a standalone radio button with  `RadioButtonUIView` and `RadioButtonView`, but it is not advised since radio buttons really only have a value in a group. 
@@ -732,6 +756,9 @@ var body: some View {
 The spinner is an indeterminate animated semi circle which can have two distinct sizes.
 The spinner has both an implementation for UIKit and SwiftUI.
 
+## Specifications
+The spinner specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/7651da-spinner).
+
 ## SpinnerView/SpinnerUIView Initialization
 Initialization Parameters
 * `theme: Theme` The general theme.
@@ -750,6 +777,9 @@ Initialization Parameters
 
 # Switch
 Component used when a simple choice (true/false) is needed in form.
+
+## Specifications
+The switch specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/58a2c6-switch).
 
 ## Usage
 Switch is available both in UIKit and SwiftUI.
@@ -917,6 +947,9 @@ let switch = SwitchView(
 # Tabs
 Tabs are the same as Segmented controls in UIKit. They have a list of horizontal items, each of which may be selected. Each tab element may have an icon, a title and a badge. Elements in the tab may be equally spaced to occupy the full width of the view. If the view is not wide enough to each tab, it will automatically become scrollable.
 
+## Specifications
+The tab specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/7461a4-tabs).
+
 ## Usage
 The tab is available in both UIKit and SwiftUI
 
@@ -1011,6 +1044,9 @@ View Modifiers
 
 # Tag
 Tags are used to label content and help users quickly recognize info about them: Categories, Status... Can be applied with different colors and designs that are associated with a content due to its characteristics: new content, unvisited content, featured content... Users can’t interact with Tags.
+
+## Specifications
+The tag specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/295e88-tag).
 
 ## Usage
 Tag is available both in UIKit and SwiftUI. 

@@ -752,7 +752,7 @@ Initialization Parameters
 Component used when a simple choice (true/false) is needed in form.
 
 ## Usage
-Switch is available in UIKit only for now. 
+Switch is available both in UIKit and SwiftUI.
 
 ### SwitchUIView
 Properties:
@@ -768,6 +768,33 @@ Properties:
 
 Published Properties:
 * `isOnChangedPublisher`: The publisher used to notify when isOn value changed on switch.
+
+### SwitchView
+Properties:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `isOn`: The switch value. True if the switch is on, false if not. It is a binding property.
+* `alignment`: The switch content alignment, e.g. left (means switch on the left, text on the right), right (means switch on the right, text on the left).
+* `intent`: The switch intent, e.g. main, support.
+* `isEnabled`: The switch state: enabled or not.
+* `images`: The optional switch images (composed of *on* and *off* state images).
+* `text`: The optional switch text.
+* `attributedText`: The optional switch attributed text.
+
+Default values:
+* `alignment`: `.left`
+* `intent`: `.main`
+* `isEnabled`: `false`
+* `images`: `nil`
+* `text`: `nil`
+* `attributedText`: `nil`
+
+Modifiers:
+* `.alignment(SwitchAlignment) -> Self`
+* `.intent(SwitchIntent) -> Self`
+* `.isEnabled(Bool) -> Self`
+* `.images(SwitchImages?) -> Self`
+* `.text(String?) -> Self`
+* `.attributedText(AttributedString?) -> Self`
 
 ## Initialization
 
@@ -796,6 +823,22 @@ let switch = SwitchUIView(
     intent: .main,
     isEnabled: true,
     attributedText: NSAttributedString(string: "My switch")
+)
+```
+
+```swift
+// Initialize a new switch view with images and without text and attributedText.
+let switch = SwitchUIView(
+    isEnabled: true
+    theme: theme,
+    isOn: true,
+    alignment: .left,
+    intent: .main,
+    isEnabled: true,
+    images: SwitchUIImages(
+        on: UIImage(systemName: "on"), 
+        off: UIImage(systemName: "off")
+    )
 )
 ```
 
@@ -833,8 +876,41 @@ let switch = SwitchUIView(
 )
 ```
 
+```swift
+// Initialize a new switch view without images, text and attributedText.
+let switch = SwitchUIView(
+    isEnabled: true
+    theme: theme,
+    isOn: true,
+    alignment: .left,
+    intent: .main,
+    isEnabled: true
+)
+```
+
 There's a `SwitchUIViewDelegate` with optional function to receive tap events:
 * `switchDidChange(_ SwitchUIView:, isOn: Bool)` - Event is called when user tap on switch and sends the new isOn state.
+
+**Important note**: There is no action when the user tap on the text.
+
+### SwiftUI
+
+```swift
+// Initialize a new switch view and update it with all modifiers.
+let switch = SwitchView(
+    theme: theme,
+    isOn: true
+)
+.alignment: .left
+.intent: .main
+.isEnabled: true
+.images: SwitchImages(
+    on: Image(systemName: "on"), 
+    off: Image(systemName: "off")
+)
+.text: "My switch"
+.attributedText: NSAttributedString(string: "My switch")
+```
 
 **Important note**: There is no action when the user tap on the text.
 

@@ -7,7 +7,6 @@ A badge is a visual indicator for numeric values such as tallies and scores.
 ## Specifications
 The badge specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/8711ec-badge).
 
-Anatomy:
 ![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/badge_anatomy.png)
 
 ## Usage
@@ -107,10 +106,11 @@ Buttons are clickable elements used to trigger actions
 ## Specifications
 The button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/34b742-button).
 
-Anatomy:
-![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/badge_anatomy.png)
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/button_anatomy.png)
 
 The icon button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/2352e9-icon-button/t/557b39).
+
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/iconbutton_anatomy.png)
 
 ## Usage
 Button is available in UIKit only for now. 
@@ -224,6 +224,8 @@ The checkbox component is comprised of a box and label. If there is a group of c
 
 ## Specifications
 The checkbox specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/76f5a8-checkbox).
+
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/checkbox_anatomy.png)
 
 ## Usage
 Checkboxes are available both in UIKit and SwiftUI. For standalone usage there are `CheckboxUIView` and `CheckboxView`. For group usage - `CheckboxUIGroupView` and `CheckboxGroupView`.
@@ -427,6 +429,8 @@ Chips help users quickly recognize an important information that has been entere
 ## Specifications
 The chip specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/17568d-chip).
 
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/chip_anatomy.png)
+
 ## Usage
 Chip is available in UIKit only for now. 
 
@@ -564,6 +568,8 @@ This component is integrated directly on the [Button](https://github.com/adevint
 ## Specifications
 The icon button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/2352e9-icon-button/t/557b39).
 
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/iconbutton_anatomy.png)
+
 # Image
 
 # Label
@@ -581,6 +587,8 @@ Component used when only one choice may be selected in a series of options.
 
 ## Specifications
 The radio button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/98058f-radio-button).
+
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/radiobutton_anatomy.png)
 
 ## Usage
 Radio buttons are available both in UIKit and SwiftUI. It is possible to create a standalone radio button with  `RadioButtonUIView` and `RadioButtonView`, but it is not advised since radio buttons really only have a value in a group. 
@@ -766,6 +774,8 @@ The spinner has both an implementation for UIKit and SwiftUI.
 ## Specifications
 The spinner specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/7651da-spinner).
 
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/spinner_anatomy.png)
+
 ## SpinnerView/SpinnerUIView Initialization
 Initialization Parameters
 * `theme: Theme` The general theme.
@@ -787,6 +797,8 @@ Component used when a simple choice (true/false) is needed in form.
 
 ## Specifications
 The switch specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/58a2c6-switch).
+
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/switch_anatomy.png)
 
 ## Usage
 Switch is available both in UIKit and SwiftUI.
@@ -957,6 +969,8 @@ Tabs are the same as Segmented controls in UIKit. They have a list of horizontal
 ## Specifications
 The tab specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/7461a4-tabs).
 
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/tab_anatomy.png)
+
 ## Usage
 The tab is available in both UIKit and SwiftUI
 
@@ -1054,6 +1068,8 @@ Tags are used to label content and help users quickly recognize info about them:
 
 ## Specifications
 The tag specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/295e88-tag).
+
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/tag_anatomy.png)
 
 ## Usage
 Tag is available both in UIKit and SwiftUI. 

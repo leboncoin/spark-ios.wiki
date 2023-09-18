@@ -7,6 +7,9 @@ A badge is a visual indicator for numeric values such as tallies and scores.
 ## Specifications
 The badge specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/8711ec-badge).
 
+Anatomy:
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/badge_anatomy.png)
+
 ## Usage
 Badge is available both in UIKit and SwiftUI. There are `BadgeUIView` and `BadgeView`. 
 
@@ -103,6 +106,10 @@ Buttons are clickable elements used to trigger actions
 
 ## Specifications
 The button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/34b742-button).
+
+Anatomy:
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/badge_anatomy.png)
+
 The icon button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/2352e9-icon-button/t/557b39).
 
 ## Usage

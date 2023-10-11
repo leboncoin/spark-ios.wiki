@@ -1,5 +1,3 @@
-# Sourcery
-
 This project use [Sourcery](https://github.com/krzysztofzablocki/Sourcery to generate some mock and tests scenarios.
 
 ## AutoMockable.generated

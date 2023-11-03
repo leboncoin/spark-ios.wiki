@@ -582,6 +582,64 @@ The icon button specifications on Zeroheight is [here](https://spark.adevinta.co
 
 # Progress-bar
 
+The progress bar component is used to display the length and your progression inside the process, or to express a waiting time. This waiting time can be either determinate or indeterminate.
+- **Determinate progress bar**: We use this variant when the progress of a process is known.
+- **Indeterminate progress bar**: We use this variant when the progress of a process is unknown.
+
+## Specifications
+The switch specifications on Zeroheight is [here](https://zeroheight.com/1186e1705/v/latest/p/89544a-progress-bar).
+
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/progressbar_anatomy)
+
+## Usage
+Switch is available in SwiftUI.
+
+### SwitchView
+
+#### Progress Bar Single
+
+Properties:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The progress bar intent, e.g. main, support.
+* `shape`: The progress bar shape, e.g. rounded, square.
+* `value`: The indicator value of the progress bar. Value **MUST** be into 0 (for 0 %) and 1 (for 100%).
+
+#### Progress Bar Indeterminate
+
+Properties:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The progress bar intent, e.g. main, support.
+* `shape`: The progress bar shape, e.g. rounded, square.
+* `isAnimating`: The progress bar is animating.
+
+## Initialization
+
+### SwiftUI
+
+#### Progress Bar Single
+
+```swift
+// Initialize a new progress bar view.
+ProgressBarView(
+    theme: theme,
+    intent: .main,
+    shape: .square,
+    value: 0.7,
+)
+```
+
+#### Progress Bar Indeterminate
+
+```swift
+// Initialize a new progress bar indeterminate view.
+ProgressBarIndeterminateView(
+    theme: theme,
+    intent: .main,
+    shape: .square,
+    isAnimating: true,
+)
+```
+
 # Radio-button
 Component used when only one choice may be selected in a series of options.
 

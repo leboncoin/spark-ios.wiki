@@ -589,7 +589,7 @@ The progress bar component is used to display the length and your progression in
 ## Specifications
 The switch specifications on Zeroheight is [here](https://zeroheight.com/1186e1705/v/latest/p/89544a-progress-bar).
 
-![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/progressbar_anatomy)
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/progressbar_anatomy.png)
 
 ## Usage
 Switch is available in SwiftUI.

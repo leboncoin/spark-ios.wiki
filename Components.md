@@ -830,17 +830,11 @@ Properties:
 * `attributedText`: The optional switch attributed text.
 
 Default values:
-* `alignment`: `.left`
-* `intent`: `.main`
-* `isEnabled`: `false`
 * `images`: `nil`
 * `text`: `nil`
 * `attributedText`: `nil`
 
 Modifiers:
-* `.alignment(SwitchAlignment) -> Self`
-* `.intent(SwitchIntent) -> Self`
-* `.isEnabled(Bool) -> Self`
 * `.images(SwitchImages?) -> Self`
 * `.text(String?) -> Self`
 * `.attributedText(AttributedString?) -> Self`
@@ -947,12 +941,12 @@ There's a `SwitchUIViewDelegate` with optional function to receive tap events:
 ```swift
 // Initialize a new switch view and update it with all modifiers.
 let switch = SwitchView(
+    isOn: true,
     theme: theme,
-    isOn: true
+    intent: .main,
+    alignment: .left,
+    isEnabled: true,
 )
-.alignment: .left
-.intent: .main
-.isEnabled: true
 .images: SwitchImages(
     on: Image(systemName: "on"), 
     off: Image(systemName: "off")

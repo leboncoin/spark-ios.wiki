@@ -587,14 +587,14 @@ The progress bar component is used to display the length and your progression in
 - **Indeterminate progress bar**: We use this variant when the progress of a process is unknown.
 
 ## Specifications
-The switch specifications on Zeroheight is [here](https://zeroheight.com/1186e1705/v/latest/p/89544a-progress-bar).
+The progress bar specifications on Zeroheight is [here](https://zeroheight.com/1186e1705/v/latest/p/89544a-progress-bar).
 
 ![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/progressbar_anatomy.png)
 
 ## Usage
-Switch is available in SwiftUI.
+Progress bar is available in SwiftUI.
 
-### SwitchView
+### ProgressBarView
 
 #### Progress Bar Single
 
@@ -882,10 +882,10 @@ Properties:
 * `isOn`: The switch value. True if the switch is on, false if not. It is a binding property.
 * `alignment`: The switch content alignment, e.g. left (means switch on the left, text on the right), right (means switch on the right, text on the left).
 * `intent`: The switch intent, e.g. main, support.
-* `isEnabled`: The switch state: enabled or not.
 * `images`: The optional switch images (composed of *on* and *off* state images).
 * `text`: The optional switch text.
 * `attributedText`: The optional switch attributed text.
+* `disabled`: The switch is disabled or not.
 
 Default values:
 * `images`: `nil`
@@ -896,6 +896,7 @@ Modifiers:
 * `.images(SwitchImages?) -> Self`
 * `.text(String?) -> Self`
 * `.attributedText(AttributedString?) -> Self`
+* `.disabled(Bool) -> Self`
 
 ## Initialization
 
@@ -1002,8 +1003,7 @@ let switch = SwitchView(
     isOn: true,
     theme: theme,
     intent: .main,
-    alignment: .left,
-    isEnabled: true,
+    alignment: .left
 )
 .images: SwitchImages(
     on: Image(systemName: "on"), 
@@ -1011,6 +1011,7 @@ let switch = SwitchView(
 )
 .text: "My switch"
 .attributedText: NSAttributedString(string: "My switch")
+.disabled(false)
 ```
 
 **Important note**: There is no action when the user tap on the text.

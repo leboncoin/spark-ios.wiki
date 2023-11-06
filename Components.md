@@ -237,9 +237,10 @@ The SwiftUI component of the checkbox.
 Checkbox has customizable parameters in initialization:
 * `text`: The checkbox text.
 * `checkedImage`: The tick-checkbox image for checked-state.
-* `checkboxPosition`: Positions the checkbox on the leading or trailing edge of the view.
+* `alignment`: Positions the checkbox on the leading or trailing edge of the view.
 * `theme`: The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `state`: The control state describes whether the checkbox is enabled or disabled as well as options for displaying success and error messages. `.enabled` by default.
+* `intent`: The current intent of component.`.main` by default.
+* `isEnabled`: The parameter describes whether the checkbox is enabled or disabled. `true` by default.
 * `selectionState`: `CheckboxSelectionState` is either selected, unselected or indeterminate.
 
 ## CheckboxUIView UIKit
@@ -248,13 +249,13 @@ The UIKit component of the checkbox.
 ### CheckboxUIView Initializer
 Checkbox has customizable parameters in initialization:
 * `theme`: The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The current intent of component.`.main` by default.
 * `text: String`: The checkbox text.
 * `attributedText: NSAttributedString`. An alternative attributed text to the plain text label of the checkbox.
 * `checkedImage: UIImage`: The tick-checkbox image for checked-state.
-
-* `state: SelectButtonState`: The control state describes whether the checkbox is enabled or disabled as well as options for displaying success and error messages. `.enabled` by default.
+* `isEnabled: Bool`: The control state describes whether the checkbox is enabled or disabled.`true` by default.
 * `selectionState: CheckboxSelectionState`: `CheckboxSelectionState` is either selected, unselected or indeterminate.
-* `checkboxPosition: CheckboxPosition`: Positions the checkbox on the leading or trailing edge of the view.
+* `alignment: CheckboxAlignment`: Positions the checkbox on the leading or trailing edge of the view.
 
 ### CheckboxUIView Properties
 * `delegate: CheckboxUIViewDelegate`? An optional delegate which may be set to be notified of changes to the checkbox. The delegate may be used as an alternative to the publisher to be informed of state changes. 
@@ -262,8 +263,9 @@ Checkbox has customizable parameters in initialization:
 * `text: String?` The label displayed to the checkbox.
 * `attributedText: NSAttributedString?` As an alternative to the text, an attributed text may be used for the label
 * `selectionState: CheckboxSelectionState`. The current selection state of the checkbox.
-* `state: SelectButtonState`. The control state of the checkbox (e.g. `.enabled` or `.disabled`).
+* `isEnabled: Bool`. The control state of the checkbox (e.g. `true` or `false`).
 * `theme: Theme`. The current theme.
+* `intent`: The current intent.
 
 # Checkbox Group
 
@@ -272,32 +274,35 @@ A SwiftUI implementation of the check box group
 
 ### CheckboxGroupView Initialization
 Group view has the following parameters:
-* `title`: An optional group title displayed on top of the checkbox group.
+* `title`: An optional group title displayed on top of the checkbox group.`(Deprecated)`
 * `checkedImage`: The tick-checkbox image for checked-state.
 * `items`: An array containing of multiple `CheckboxGroupItemProtocol`. Each array item is used to render a single checkbox.
 * `layout`: The layout of the group can be horizontal or vertical.
-* `checkboxPosition`: The checkbox is positioned on the leading or trailing edge of the view.
+* `alignment`: The checkbox is positioned on the leading or trailing edge of the view.
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The current intent of component.`.main` by default.
 * `accessibilityIdentifierPrefix`: All checkbox-views are prefixed by this identifier followed by the `CheckboxGroupItemProtocol`-identifier.
 
 ## CheckboxUIGroupView UIKit
 A UIKit implementation of the check box group.
 ### CheckboxUIGroupView Initialization
 Group view has the following parameters:
-* `title`: An optional group title displayed on top of the checkbox group.
+* `title`: An optional group title displayed on top of the checkbox group.`(Deprecated)`
 * `checkedImage`: The tick-checkbox image for checked-state.
 * `items`: An array containing of multiple `CheckboxGroupItemProtocol`. Each array item is used to render a single checkbox.
 * `layout`: The layout of the group can be horizontal or vertical.
-* `checkboxPosition`: The checkbox is positioned on the leading or trailing edge of the view.
+* `alignment`: The checkbox is positioned on the leading or trailing edge of the view.
 * `theme`: The Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The current intent of component.`.main` by default.
 * `accessibilityIdentifierPrefix`: All checkbox-views are prefixed by this identifier followed by the `CheckboxGroupItemProtocol`-identifier.
 
 ### CheckboxUIGroupView Properties
 * `delegate: CheckboxGroupUIViewDelegate?` An optional delegate CheckboxGroupUIViewDelegate` which may be set to retrieve changes to the checkboxes. A delegate may be used instead of the publisher.
 * `publisher: some Publisher<[any CheckboxGroupItemProtocol], Never>`. Changes to the checkbox group are published to the publisher. As an alternative to subscribing to the published changes, a delegate may be used.
-* `title: String?`. An optional title of the checkbox group displayed on top of the group. 
+* `title: String?`. An optional title of the checkbox group displayed on top of the group.`(Deprecated)`
 * `layout: CheckboxGroupLayout`. The layout of the checkbox 
-* `checkboxPosition: CheckboxPosition`. The checkbox is positioned on the leading or trailing edge of the view.
+* `alignment: CheckboxAlignment`. The checkbox is positioned on the leading or trailing edge of the view.
+* `intent:` The current intent.
 
 ## Examples
 ### CheckboxUIGroupView
@@ -306,7 +311,7 @@ Group view has the following parameters:
 private var checkboxGroupLayout: CheckboxGroupLayout = .vertical
 
 private var items: [any CheckboxGroupItemProtocol] = [
-    CheckboxGroupItem(title: "Entry", id: "1", selectionState: .selected, state: .error(message: "An unknown error occured.")),
+    CheckboxGroupItem(title: "Entry", id: "1", selectionState: .selected, isEnabled: .error(message: "An unknown error occured.")),
     CheckboxGroupItem(title: "Entry 2", id: "2", selectionState: .unselected),
     CheckboxGroupItem(title: "Entry 3", id: "3", selectionState: .unselected),
     CheckboxGroupItem(title: "Entry 4", id: "4", selectionState: .unselected, state: .success(message: "Great!")),

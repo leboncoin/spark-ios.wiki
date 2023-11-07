@@ -112,10 +112,14 @@ The icon button specifications on Zeroheight is [here](https://spark.adevinta.co
 
 ![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/iconbutton_anatomy.png)
 
-## Usage
-Button is available in UIKit only for now. 
+## UIKit
 
-### ButtonUIView
+### Usage
+
+Subviews:
+* `imageView`: The image view of the button.
+* `titleLabel`: The title label of the button.
+
 Properties:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `intent`: The button intent, e.g. main, support.
@@ -123,27 +127,22 @@ Properties:
 * `size`: The button size, e.g. medium, large.
 * `shape`: The button shape, e.g. pill, rounded.
 * `alignment`: The button content alignment, e.g. leadingIcon, trailingIcon.
-* `iconImage`: The optional button icon image.
-* `text`: The optional button text.
-* `attributedText`: The optional button attributed text.
 * `lineBreakMode`: The lineBreakMode button used by the text. *Default value is **byTruncatingTail**.*
 * `isEnabled`: The button state: enabled or not.
-* `delegate`: The delegate used to notify about some changed on button.
+* `delegate`: **DEPRECATED**. ~~The delegate used to notify about some changed on button.~~
 
 Published Properties:
-* `tapPublisher`: The tap publisher. Alternatively, you can set a delegate.
+* `tapPublisher`: The tap publisher. Alternatively, you can **action** or **target**.
 * `touchCancelPublisher`: Publishes when a touch was cancelled (e.g. by the system).
 * `touchUpOutsidePublisher`: Publishes when a touch was started but the touch ended outside of the button view bounds.
 * `touchDownPublisher`: Publishes instantly when the button is touched down. **Warning**: This should not trigger a user action and should only be used for things like tracking.
 
-## Initialization
+### Initialization
 
-### UIKit
-
-There are five possibilities to initialize the button.
+There is one possibility to initialize the button.
 
 ```swift
-// Initialize a new button view with a text.
+// Initialize a new button view.
 let button = ButtonUIView(
     theme: theme,
     intent: .main,
@@ -151,73 +150,107 @@ let button = ButtonUIView(
     size: .medium,
     shape: .rounded,
     alignment: .leadingIcon,
-    text: "My Button",
     isEnabled: true
 )
 ```
 
+**DEPRECATED** ~~There's a `ButtonUIViewDelegate` with optional functions to receive tap and touch events:~~
+* ~~`buttonWasTapped(ButtonUIView:)` - This is equivalent to receiving `button(button, didReceive: .touchUpInside)`.~~
+* ~~`button(ButtonUIView:, didRecieve: ButtonTouchEvent)` - event is called when button recieves any of `ButtonTouchEvent`. ~~
+
+~~**Important note**: `buttonWasTapped()` is called as well.~~
+
+### Getter / Setter
+
+There is the possibilty to **get** and **set** **image**, **title** and **attributedTitle** for a states. 
+
+All theses properties are optional.
+
+- image: 
 ```swift
-// Initialize a new button view with an attributed text.
-let button = ButtonUIView(
-    theme: theme,
-    intent: .main,
-    variant: .filled,
-    size: .medium,
-    shape: .rounded,
-    alignment: .leadingIcon,
-    attributedText: NSAttributedString(string: "My Button"),
-    isEnabled: true
-)
+let button = ButtonUIView(...)
+
+// Set image for state
+button.setImage(UIImage(), for: .touchUpInside)
+
+// Get the image for state
+let image = button.image(for: .touchUpInside)
 ```
 
+- title: 
 ```swift
-// Initialize a new button view with an icon image.
-let button = ButtonUIView(
-    theme: theme,
-    intent: .main,
-    variant: .filled,
-    size: .medium,
-    shape: .rounded,
-    alignment: .leadingIcon,
-    iconImage: UIImage(systemName: "checkmark"),
-    isEnabled: true
-)
+let button = ButtonUIView(...)
+
+// Set title for state
+button.setTitle("Text", for: .touchUpInside)
+
+// Get the title for state
+let image = button.title(for: .touchUpInside)
 ```
 
+
+- image: 
 ```swift
-// Initialize a new button view with an icon image and a text.
-let button = ButtonUIView(
-    theme: theme,
-    intent: .main,
-    variant: .filled,
-    size: .medium,
-    shape: .rounded,
-    alignment: .leadingIcon,
-    iconImage: UIImage(systemName: "checkmark"),
-    text: "My Button",
-    isEnabled: true
-)
+let button = ButtonUIView(...)
+
+// Set attributedTitle for state
+button.setAttributedTitle(NSAttributedString(string: "Text"), for: .touchUpInside)
+
+// Get the attributedTitle for state
+let image = button.attributedTitle(for: .touchUpInside)
 ```
 
+### States
+
+Because the button inherits from the **UIControl**, you can set and get theses properties: 
+- **isEnabled**
+- **isSelected**
+- **isHighlighted**
+
+### Actions
+
+Because the button inherits from the **UIControl**, you can **add** and **remove** **actions** and/or **target** for a states.
+
+- actions: 
 ```swift
-// Initialize a new button view with an icon image and an attributed text.
-let button = ButtonUIView(
-    theme: theme,
-    intent: .main,
-    variant: .filled,
-    size: .medium,
-    shape: .rounded,
-    alignment: .leadingIcon,
-    iconImage: UIImage(systemName: "checkmark"),
-    attributedText: NSAttributedString(string: "My Button"),
-    isEnabled: true
+let button = ButtonUIView(...)
+
+let action: UIAction = .init(handler: { _ in }
+// Add action for state
+self.buttonView.addAction(
+    action, 
+    for: .touchUpInside
+)
+// Remove action for state
+self.buttonView.addAction(
+    action, 
+    for: .touchUpInside
 )
 ```
+- targets:
+```swift
+let button = ButtonUIView(...)
 
-There's a `ButtonUIViewDelegate` with optional functions to receive tap and touch events:
-* `buttonWasTapped(ButtonUIView:)` - This is equivalent to receiving `button(button, didReceive: .touchUpInside)`.
-* `button(ButtonUIView:, didRecieve: ButtonTouchEvent)` - event is called when button recieves any of `ButtonTouchEvent`. 
-**Important note**: `buttonWasTapped()` is called as well.
+let action: UIAction = .init(handler: { _ in }
+// Add target for state
+self.buttonView.addTarget(
+    self, 
+    action: #selector(self.touchUpInsideTarget), 
+    for: .touchUpInside
+)
+// Remove target for state
+self.buttonView.removeTarget(
+    self, 
+    action: #selector(self.touchUpInsideTarget), 
+    for: .touchUpInside
+)
+
+@objc func touchUpInsideTarget() {
+   //...
+}
+``` 
+
+It also possible to receive action from **publisher** presented above.
 
 # Checkbox
 The checkbox component is comprised of a box and label. If there is a group of checkboxes, a group label can be added.

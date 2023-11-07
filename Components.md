@@ -189,7 +189,7 @@ let image = button.title(for: .touchUpInside)
 ```
 
 
-- image: 
+- attributedTitle: 
 ```swift
 let button = ButtonUIView(...)
 

@@ -337,7 +337,7 @@ groupView.publisher.sink { [weak self] changedItems in
 }
 .store(in: &self.subscriptions)
 ```
-extension X: CheckboxGroupUIViewDelegate {
+####CheckboxGroupUIViewDelegate
 
     func checkboxGroup(_ checkboxGroup: SparkCore.CheckboxGroupUIView, didChangeSelection states: [any SparkCore.CheckboxGroupItemProtocol]) {
         states.enumerated().forEach { index, state in
@@ -351,7 +351,7 @@ extension X: CheckboxGroupUIViewDelegate {
             }
         }
     }
-}
+
 
 ### CheckboxGroupView
 

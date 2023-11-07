@@ -308,74 +308,72 @@ Group view has the following parameters:
 ### CheckboxUIGroupView
 
 ```swift
-private var checkboxGroupLayout: CheckboxGroupLayout = .vertical
 
 private var items: [any CheckboxGroupItemProtocol] = [
-    CheckboxGroupItem(title: "Entry", id: "1", selectionState: .selected, isEnabled: .error(message: "An unknown error occured.")),
-    CheckboxGroupItem(title: "Entry 2", id: "2", selectionState: .unselected),
-    CheckboxGroupItem(title: "Entry 3", id: "3", selectionState: .unselected),
-    CheckboxGroupItem(title: "Entry 4", id: "4", selectionState: .unselected, state: .success(message: "Great!")),
-    CheckboxGroupItem(title: "Entry 5", id: "5", selectionState: .unselected, state: .disabled),
-    CheckboxGroupItem(title: "Entry 6", id: "6", selectionState: .unselected),
-    CheckboxGroupItem(title: "Entry 7", id: "7", selectionState: .unselected),
-    CheckboxGroupItem(title: "Entry 8", id: "8", selectionState: .unselected)
-] {
-    didSet {
-        self.updateSelection()
-    }
-}
+   CheckboxGroupItemDefault(title: Self.multilineText, id: "1", selectionState: .selected, isEnabled: false),
+   CheckboxGroupItemDefault(title: Self.multilineText, id: "2", selectionState: .unselected, isEnabled: true),
+   CheckboxGroupItemDefault(attributedTitle: Self.attributeText, id: "3", selectionState: .indeterminate, isEnabled: true)
+]
 
 let groupView = CheckboxGroupUIView(
     checkedImage: checkedImage,
     items: self.items,
-    layout: self.checkboxGroupLayout,
-    checkboxPosition: .left,
+    layout: .vertical,
+    alignment: .left,
     theme: theme,
+    intent: .main,
     accessibilityIdentifierPrefix: "abc"
 )
-groupView.translatesAutoresizingMaskIntoConstraints = false
 
 view.addSubview(groupView)
 
-let spacing: CGFloat = self.checkboxGroupLayout == .vertical ? 0 : 16
-
-groupView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: spacing).isActive = true
+groupView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor).isActive = true
 groupView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor).isActive = true
-groupView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8).isActive = true
-groupView.bottomAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
+groupView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor).isActive = true
+groupView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor).isActive = true
 
 groupView.publisher.sink { [weak self] changedItems in
   // ...
 }
 .store(in: &self.subscriptions)
 ```
+extension X: CheckboxGroupUIViewDelegate {
+
+    func checkboxGroup(_ checkboxGroup: SparkCore.CheckboxGroupUIView, didChangeSelection states: [any SparkCore.CheckboxGroupItemProtocol]) {
+        states.enumerated().forEach { index, state in
+            switch state.selectionState {
+            case .selected:
+                break
+            case .indeterminate:
+                break
+            case .unselected:
+                break
+            }
+        }
+    }
+}
 
 ### CheckboxGroupView
 
 ```swift
 let position: CheckboxPosition
 @State private var items: [any CheckboxGroupItemProtocol] = [
-     CheckboxGroupItem(title: "Apple", id: "1", selectionState: .selected, state: .error(message: "An unknown error occured.")),
-     CheckboxGroupItem(title: "Cake", id: "2", selectionState: .indeterminate),
-     CheckboxGroupItem(title: "Fish", id: "3", selectionState: .unselected),
-     CheckboxGroupItem(title: "Fruit", id: "4", selectionState: .unselected, state: .success(message: "Great!")),
-     CheckboxGroupItem(title: "Vegetables", id: "5", selectionState: .unselected, state: .disabled)
+   CheckboxGroupItemDefault(title: Self.multilineText, id: "1", selectionState: .selected, isEnabled: false),
+   CheckboxGroupItemDefault(title: Self.multilineText, id: "2", selectionState: .unselected, isEnabled: true),
+   CheckboxGroupItemDefault(attributedTitle: Self.attributeText, id: "3", selectionState: .indeterminate, isEnabled: true)
 ]
+let checkedImage = UIImage(systemName: "checkmark")!.withRenderingMode(.alwaysTemplate)
 
 var body: some View {
-    HStack {
-        let checkedImage = UIImage(systemName: "checkmark")!.withRenderingMode(.alwaysTemplate)
-
-        CheckboxGroupView(
-            checkedImage: checkedImage,
-            items: $items,
-            checkboxPosition: self.position,
-            theme: self.theme,
-            accessibilityIdentifierPrefix: "group"
-        )
-        Spacer()
-    }
-    .padding()
+    CheckboxGroupView(
+       checkedImage: checkedImage,
+       items: $items,
+       layout: .vertical,
+       alignment: .left,
+       theme: self.theme,
+       intent: .main,
+       accessibilityIdentifierPrefix: "group"
+    )
 }
 ```
 
@@ -387,11 +385,12 @@ let checkedImage = UIImage(systemName: "checkmark")!.withRenderingMode(.alwaysTe
 
 let checkbox = CheckboxUIView(
     theme: theme,
+    intent: .main,
     text: "Test",
     checkedImage: checkedImage,
-    state: .enabled,
+    isEnabled: true,
     selectionState: self.checkBoxSelectionState ,
-    checkboxPosition: .left
+    alignment: .left
 )
 checkbox.accessibilityIdentifier = "abcCheckbox"
 checkbox.translatesAutoresizingMaskIntoConstraints = false
@@ -419,9 +418,10 @@ var body: some View {
         CheckboxView(
             text: "Do you agree?", 
             checkedImage: checkedImage, 
-            checkboxPosition: .left,
+            alignment: .left,
             theme: self.theme,
-            state: .enabled, 
+            intent: .main,
+            isEnabled: true, 
             selectionState: $selection
         )
     }

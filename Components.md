@@ -407,6 +407,19 @@ checkbox.publisher.sink { [weak self] changeState in
 .store(in: &self.subscriptions)
 ```
 
+**CheckboxUIViewDelegate**
+
+    func checkbox(_ checkbox: CheckboxUIView, didChangeSelection state: CheckboxSelectionState) {
+       switch state.selectionState {
+       case .selected:
+           break
+       case .indeterminate:
+           break
+       case .unselected:
+           break
+       }
+    }
+
 ### CheckboxView
 
 ```swift

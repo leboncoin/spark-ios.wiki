@@ -307,7 +307,7 @@ A SwiftUI implementation of the check box group
 
 ### CheckboxGroupView Initialization
 Group view has the following parameters:
-* `title`: An optional group title displayed on top of the checkbox group.`(Deprecated)`
+* `title`: An optional group title displayed on top of the checkbox group.
 * `checkedImage`: The tick-checkbox image for checked-state.
 * `items`: An array containing of multiple `CheckboxGroupItemProtocol`. Each array item is used to render a single checkbox.
 * `layout`: The layout of the group can be horizontal or vertical.
@@ -320,7 +320,7 @@ Group view has the following parameters:
 A UIKit implementation of the check box group.
 ### CheckboxUIGroupView Initialization
 Group view has the following parameters:
-* `title`: An optional group title displayed on top of the checkbox group.`(Deprecated)`
+* `title`: An optional group title displayed on top of the checkbox group.
 * `checkedImage`: The tick-checkbox image for checked-state.
 * `items`: An array containing of multiple `CheckboxGroupItemProtocol`. Each array item is used to render a single checkbox.
 * `layout`: The layout of the group can be horizontal or vertical.

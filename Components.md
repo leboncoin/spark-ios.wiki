@@ -872,7 +872,35 @@ var body: some View {
 }
 ```
 
-# Rating
+# Rating Display
+The rating display consist of either a one or five star rating. The star is configurable.
+At the moment, only the UIKit version is implemented.
+
+## Specifications
+The rating specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/63e136-rating/b/51f5d8).
+
+<img width="547" alt="Rating Display" src="https://github.com/adevinta/spark-ios/assets/128726463/717296a9-d3f0-4cb4-aeb5-0da26737aa40">
+
+Both a single rating star and the rating display are configured the same component. 
+
+## RatingUIView Initialization
+Initialization Parameters
+* `theme: Theme`. The current theme
+* `intent: RatingIntent.` The current rating intent. (At the moment, there is just one).
+* `count: RatingStarsCount`. The number of rating stars. The default is  = `.five`.
+* `size: RatingDisplaySize`. The size of the rating starts. The default is  = `.medium`.
+* `rating: CGFloat`. The current rating value. The default is = `0.0`. The rating value should be in the range [0...5]
+* `fillMode: StarFillMode`. How the partial rating star is to be filled. The default is `.half`.
+* `configuration: StarConfiguration`.  A configuration defining the appearance of the star. The default is `.default`.
+
+## SpinnerUIView Public Properties
+* `theme: Theme`, The current theme.
+* `intent: RatingIntent`. The intent defining the colors.
+* `count: RatingStarsCount`. The number of rating stars.
+* `rating: CGFloat`. The current rating value. This to be a value in the range 0...5]
+* `size: RatingDisplaySize`. The size of the rating display.
+
+# Rating Input
 
 # SearchBar
 

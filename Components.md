@@ -706,17 +706,21 @@ For grouped usage - `RadioButtonUIGroupView` and `RadioButtonGroupView`.
 ### RadioButtonUIView/RadioButtonView
 Radio button has customizable parameters in initialization:
 * `theme`: The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The intent used to define the colors.
 * `id`: A unique ID identifying the value of the item
 * `label`: A text describing the value
 * `selectedID: Binding<ID>`: A binding to which the id of the radio button will be assigned when selected.
-* `state: RadioButtonGroupState` The current state, default value is `.enabled`
-* `labelPosition; RadioButtonLabelPosition ` is either left or right. `.right` by default
+* `labelAlignment; RadioButtonLabelAlignment ` is either leading or trailing. `.trailing` by default
 
 ### RadioButtonUIView Properties
 * `theme: Theme`. The general theme
-* `groupState: RadioButtonGroupState`. The current groupState 
-* `label: NSAttributedString`. The label of radio button 
-* `labelPosition: RadioButtonLabelPosition`. The label position, right of left of the toggle.
+* `intent: RatioButtonIntent`. The intent defining the colors.
+* `isEnabled: Bool`. Enable/Disable the current item.
+* `isSelected: Bool`. A bool with which the current item can be selected.
+* `text: String`. THe label of the radio button.
+* `attributedText: NSAttributedString`. The label of radio button 
+* `labelAlignment: RadioButtonLabelAlignment`. The label position, leading of trailing of the toggle.
+* `id`: Fetch the current id of the item.
 
 ### RadioButtonUIGroupView
 Group view has the following parameters:
@@ -728,21 +732,23 @@ Group view has the following parameters:
 ### RadioButtonUIGroupView Initialization 
 Parameters:
 * `theme: Theme`. The current theme.
-* `title: String?`. An option title of the radio button group. 
+* `intent: RadioButtonIntent`. The intent defining the colors.
 * `selectedID: ID`. The current selected value of the radio button group.
 * `items: [RadioButtonUIItem]`. A list which represents each item in the radio button group.
-* `radioButtonLabelPosition: RadioButtonLabelPosition`. The position of the label in each radio button item according to the toggle. The default value is, that the label is to the `right` of the toggle.
+* `labelAlignment: RadioButtonLabelAlignment`. The position of the label in each radio button item according to the toggle. The default value is, that the label is to the `right` of the toggle (trailing).
 * `groupLayout: RadioButtonGroupLayout`. The layout of the items within the group. These can be `horizontal` or `vertical`. The defalt is `vertical`.
-* `state: RadioButtonGroupState`. The state of the radio button group, e.g. `enabled`, `disabled` ...
 
 ### RadioButtonUIGroupView Properties
-* items: [RadioButtonUIItem<ID>]. All the items `RadioButtonUIItem` of the radio button group
+* `theme: Theme`. The current theme
+* `intent: RadioButtonIntent`. The intent defining the colors of the radio buttons.
+* `items: [RadioButtonUIItem<ID>]`. All the items `RadioButtonUIItem` of the radio button group
+* `numberOfItems: Int`. The number of radio button items in the group.
+* `radioButtonViews: [RadioButtonUIView]`. All radio button views (read only).
+* `isEnabled: Bool`. A boolean with which the enabled state may be toggled.
 * `title: String?`. An optional title of the radio button group
 * `supplementaryText: String?`. An optional supplementary text of the radio button group rendered at the bottom of the group. This is NOT well defined for the states `enabled` and `disabled`.
-* `state: RadioButtonGroupState`. The current state `RadioButtonGroupState` of the items within the group, e.g. `enabled`. {
 * `selectedID: ID`. The current selected ID. 
-* `theme: Theme`. The current theme
-* `radioButtonLabelPosition: RadioButtonLabelPosition`,  The label position `RadioButtonLabelPosition` according to the toggle, either `left` or `right`. The default value is `left`. 
+* `labelAlignment: RadioButtonLabelAlignment`,  The label position according to the toggle, either `leading` or `trailing`. The default value is `trailing`. 
 * `groupLayout: RadioButtonGroupLayout`. The group layout `RadioButtonGroupLayout` of the radio buttons, either `horizontal` or `vertical`. The default is `vertical`. 
 * `delegate: (some RadioButtonUIGroupViewDelegate)?`. A delegate which can be set, to be notified of the changed selected item of the radio button. An alternative is to subscribe to the `publisher`.
 * `publisher: some Publisher<ID, Never>.` A change of the selected item will be published. This is an alternative method to the `delegate` of being notified of changes to the selected item.
@@ -781,10 +787,10 @@ private lazy var radioButtonItems: [RadioButtonItem<String>] = [
 
 let groupView = RadioButtonUIGroupView(
             theme: self.theme,
-            title: "Radio Button Group (UIKit)",
+            intent: .basic,
             selectedID: self.selectedId,
             items: self.radioButtonItems,
-            radioButtonLabelPosition: .right
+            labelAlignment: .trailing
         )
 
 let stackView = UIStackView()
@@ -802,7 +808,7 @@ var body: some View {
     VStack {
         RadioButtonGroupView(
             theme: self.theme,
-            title: "Radio Button Group",
+            intent: .basic,
             selectedID: self.$selectedID,
             items: [
                 RadioButtonItem(id: 1,
@@ -845,7 +851,7 @@ var selectedId: Binding<String> = Binding<String>(
    }
 }
 
-let radioButton = RadioButtonUIView(theme: self.theme, id: "23", label: "Test Label", selectedID: self.selectedId)
+let radioButton = RadioButtonUIView(theme: self.theme, intent: .basic, id: "23", label: "Test Label", selectedID: self.selectedId)
 
 let stackView = UIStackView()
 stackView.axis = .vertical
@@ -861,7 +867,7 @@ stackView.addArrangedSubview(radioButton)
 
 var body: some View {
     VStack {
-        RadioButtonView(theme: self.theme, id: 1, label: "1 Lorem Ipsum is dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard", selectedID: self.$selectedID)
+        RadioButtonView(theme: self.theme, intent: .basic, id: 1, label: "1 Lorem Ipsum is dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard", selectedID: self.$selectedID)
     }
 }
 ```

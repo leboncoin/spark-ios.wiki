@@ -1299,6 +1299,86 @@ TagView(theme: self.theme)
                    label: nil)
 ```
 
+
+# Textlink
+A textlink is a reference to a resource.
+
+It can be external (e.g. a different web page) or internal (e.g. a specific element in the current page).
+
+## Specifications
+The textlink specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/75ed11-textlink).
+
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/textlink_anatomy.png)
+
+## Usage
+Textlink is available both in UIKit and SwiftUI.
+
+### UIKIt
+
+#### Properties
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `text`: The text of the text link.
+* `intent`: The intent of the text link.
+* `textHighlightRange`: The optional range to specify the highlighted part of the text link.
+* `typography`: The typography of the text link.
+* `variant`: The variant of the text link.
+* `image`: The optional image of the text link.
+* `alignment`: The alignment of the text link.
+* `textAlignment`: The text  alignment  of the textlink. Default is **.natural**.
+* `lineBreakMode`: The line break mode of the textlink. Default is **.byTruncatingTail**.
+* `numberOfLines`: The number of lines of the textlink. Default is **1**.
+* `isHighlighted`: A Boolean value indicating whether the text link draws a highlight.
+
+#### Published Properties:
+* `tapPublisher`: The publisher used to notify when the user tap on the textlink.
+
+#### Initialization
+
+There is only one possibility to initialize the textlink.
+
+```swift
+let textLink = TextLinkUIView(
+    theme: theme,
+    text: "My textLink",
+    textHighlightRange: NSRange(location: 3, length: 8), // Optional. Default is nil.
+    intent: .main,
+    typography: .body1,
+    variant: .underline,
+    image: UIImage(named: "textlink_image"), // Optional.
+    alignment: .trailingImage // Default is .leadingImage.
+)
+```
+
+#### Constraints
+
+You can change the **label compression resistance priority** and the **label hugging priority** with this two methods:
+
+```swift
+myTextLink.setLabelContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
+myTextLink.setLabelContentHuggingPriority(.defaultHigh, for: .horizontal)
+```
+### SwiftUI
+
+#### Initialization
+
+There is only one possibility to initialize the textlink.
+
+```swift
+let textLink = TextLinkView(
+    theme: theme,
+    text: "My textLink",
+    textHighlightRange: NSRange(location: 3, length: 8), // Optional. Default is nil.
+    intent: .main,
+    typography: .body1,
+    variant: .underline,
+    image: Image(named: "textlink_image"), // Optional.
+    alignment: .trailingImage, // Default is .leadingImage.
+    action: {
+        print("My textLink is tapped !")
+    }
+)
+```
+
 # Text-View
 
 # TopBar

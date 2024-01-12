@@ -1,5 +1,3 @@
-# Project Installation - Launch Demo
-
 ## Prerequisites
 
 - You must have a **mac** 🍎 with minimal version at **14.0** (Sonoma).

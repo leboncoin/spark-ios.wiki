@@ -124,3 +124,9 @@ If you want to download others **iOS simulators**:
 3. On the left panel, tap on **Simulators**.
 4. On the bottom left, tap on ✚.
 5. Complete the form and/or follow the instructions.
+
+### Troubles
+
+#### Brew
+
+If for any know/unknow reason the brew **command lines** no longer work, please try to reinstall completly homebrew ([see above](#homebrew))

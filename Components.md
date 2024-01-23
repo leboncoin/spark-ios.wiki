@@ -1104,6 +1104,68 @@ Initialization Parameters
 # Skeleton
 
 # Slider
+A slider is an interactive component that allows users to set values by moving a handle within a defined range.
+
+## Specifications
+The slider specifications on Zeroheight are [here](https://zeroheight.com/1186e1705/v/latest/p/25cceb-slider/b/03f6fc).
+
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/slider_anatomy.png)
+
+## Usage
+Both UIKit and SwiftUI sliders are generic and can be created with any type that conforms to: 
+* V: BinaryFloatingPoint
+* V.Stride: BinaryFloatingPoint
+
+Quick list of examples: `Float`, `CGFloat`, `Double`
+
+### Properties
+* `theme`: The slider's current theme
+* `shape`: The slider's current shape (`square` or `rounded`)
+* `intent`: The slider's current intent
+* `value`: The slider’s current value
+* `range` (UIKit) / `bounds` (SwiftUI): The bounds of the slider
+* `step`: The distance between each valid value
+
+### UIKit: SliderUIControl
+```swift
+let slider: SliderUIControl<Float> = SliderUIControl(
+	theme: theme,
+    shape: .rounded,
+    intent: .basic
+)
+```
+
+### SwiftUI: Slider
+```swift
+@State let value: Float
+...
+let slider = Slider(
+    theme: theme,
+    shape: .rounded,
+    intent: .support,
+    value: $value,
+    in: 0...0.4, // Default value `0...1`
+    onEditingChanged: { isEditing in // Default value `{ _ in }`
+        // TODO
+    })
+)
+```
+or
+```swift
+@State let value: Float
+...
+let slider = Slider(
+    theme: theme,
+    shape: .square,
+    intent: .main,
+    value: $value,
+    in: 0...10, // Default value `0...1`
+    step: 2.5, // Default value `1`
+    onEditingChanged: { isEditing in // Default value `{ _ in }`
+        // TODO
+    })
+)
+```
 
 # Snack bar / Toast
 

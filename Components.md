@@ -1071,16 +1071,15 @@ var body: some View {
 
 # Rating Display
 The rating display consist of either a one or five star rating. The star is configurable.
-At the moment, only the UIKit version is implemented.
 
 ## Specifications
 The rating specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/63e136-rating/b/51f5d8).
 
 <img width="547" alt="Rating Display" src="https://github.com/adevinta/spark-ios/assets/128726463/717296a9-d3f0-4cb4-aeb5-0da26737aa40">
 
-Both a single rating star and the rating display are configured the same component. 
+Both a single rating star and the rating display are configured using the same component. 
 
-## RatingUIView Initialization
+## RatingUIView / RatingView Initialization
 Initialization Parameters
 * `theme: Theme`. The current theme
 * `intent: RatingIntent.` The current rating intent. (At the moment, there is just one).
@@ -1090,14 +1089,25 @@ Initialization Parameters
 * `fillMode: StarFillMode`. How the partial rating star is to be filled. The default is `.half`.
 * `configuration: StarConfiguration`.  A configuration defining the appearance of the star. The default is `.default`.
 
-## SpinnerUIView Public Properties
-* `theme: Theme`, The current theme.
-* `intent: RatingIntent`. The intent defining the colors.
-* `count: RatingStarsCount`. The number of rating stars.
-* `rating: CGFloat`. The current rating value. This to be a value in the range 0...5]
-* `size: RatingDisplaySize`. The size of the rating display.
-
 # Rating Input
+The Rating Input is a control for setting the rating. There is only one size for the rating input, and five stars are always shown. It is not possible to remove a rating, or more precisely to set the value to 0, only programmatically. With the rating input, only whole numbers in the range between [1...5] can be entered.
+
+In SwiftUI the changes will be bound to a binding which is passed in at initialization.
+In UIKit the changes may be retrieved by 1) subscribing to the publisher, 2) adding a value changed target action, 3) adding a delegate.
+
+## Initialization SwiftUI
+* `theme: Theme`. The current theme.
+* `intent: RatingIntent`. The intent defining the colors. (Currently there is only one intent `main`).
+* `rating: Binding<CGFloat>`. A binding for setting the rating value. The set values will be whole numbers in the range [1...5].
+* `configuration: StarConfiguration`. A configuration of the shape of the star. This has a default value `.default`.
+
+## Initialization 
+* `theme: Theme`. The current theme.
+* `intent: RatingIntent`. The intent defining the colors. (Currently there is only one intent `main`).
+* `rating: CGFloat`. The current rating. This will only be rendered as a whole number rating.
+* `configuration: StarConfiguration`. A configuration of the shape of the star. This has a default value `.default`.
+
+# Spinner
 
 # SearchBar
 

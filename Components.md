@@ -1113,7 +1113,7 @@ The slider specifications on Zeroheight are [here](https://zeroheight.com/1186e1
 
 ## Usage
 Both UIKit and SwiftUI sliders are generic and can be created with any type that conforms to: 
-* V: BinaryFloatingPoint
+* V: [BinaryFloatingPoint](https://developer.apple.com/documentation/swift/binaryfloatingpoint)
 * V.Stride: BinaryFloatingPoint
 
 Quick list of examples: `Float`, `CGFloat`, `Double`
@@ -1129,7 +1129,7 @@ Quick list of examples: `Float`, `CGFloat`, `Double`
 ### UIKit: SliderUIControl
 ```swift
 let slider: SliderUIControl<Float> = SliderUIControl(
-	theme: theme,
+    theme: theme,
     shape: .rounded,
     intent: .basic
 )

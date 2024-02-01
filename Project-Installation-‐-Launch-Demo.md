@@ -29,7 +29,7 @@ To launch the project, you need to install some tools.
 
 ```export PATH="/opt/homebrew/bin:$PATH"```
 AND
-```echo 'export PATH="/opt/homebrew/bin:$PATH"' > ~/.zshrc``
+```echo 'export PATH="/opt/homebrew/bin:$PATH"' > ~/.zshrc```
 
 5. Write this command line to check if the **brew** was installed correctly: ```brew -v```. 
 The terminal should display something like: ```Homebrew 4.1.12```

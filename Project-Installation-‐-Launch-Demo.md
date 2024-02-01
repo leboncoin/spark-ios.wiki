@@ -25,8 +25,17 @@ To launch the project, you need to install some tools.
 
 ```eval $(/opt/homebrew/bin/brew shellenv)```
 
-4. Write this command line to check if the **brew** was installed correctly: ```brew -v```. 
+4. Then, write the command line to save the homebrew path on your mac:
+
+```export PATH="/opt/homebrew/bin:$PATH"```
+AND
+```echo 'export PATH="/opt/homebrew/bin:$PATH"' > ~/.zshrc``
+
+5. Write this command line to check if the **brew** was installed correctly: ```brew -v```. 
 The terminal should display something like: ```Homebrew 4.1.12```
+
+6. Write this command line to check if the **brew** is correctly located: ```echo $PATH```/
+If Homebrew is present in the result list, it means that Terminal is now successfully able to locate the Homebrew executable.
 
 If you have some troubles during the installation, please check the [documentation](https://brew.sh/).
 

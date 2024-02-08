@@ -256,7 +256,7 @@ It also possible to receive action from **publisher** presented above.
 There is only one possibility to initialize the button.
 
 ```swift
-let textLink = TextLinkView(
+let textLink = ButtonView(
     theme: theme,
     intent: .main,
     variant: .filled,
@@ -272,30 +272,35 @@ let textLink = TextLinkView(
 #### Modifier
 
 To update Button there are several functions available:
+- Set the max width and the alignment of the button.
+```swift
+func frame(maxWidth: CGFloat? = nil, alignment: Alignment = .center) -> ButtonView
+```
+*Note: Please use this method instead of the native one.*
 
 - Set the image of the button for a state.
 ```swift
-func image(_ image: Image?, for state: ControlState)
+func image(_ image: Image?, for state: ControlState) -> ButtonView
 ```
 
 - Set the title of the button for a state.
 ```swift
-func title(_ title: String?, for state: ControlState)
+func title(_ title: String?, for state: ControlState) -> ButtonView
 ```
 
 - Set the attributedTitle of the button for a state.
 ```swift
-func attributedTitle(_ attributedTitle: AttributedString?, for state: ControlState)
+func attributedTitle(_ attributedTitle: AttributedString?, for state: ControlState) -> ButtonView
 ```
 
 - Set the button to disabled.
 ```swift
-func disabled(_ isDisabled: Bool)
+func disabled(_ isDisabled: Bool) -> ButtonView
 ```
 
 - Set the button to selected.
 ```swift
-func selected(_ isSelected: Bool)
+func selected(_ isSelected: Bool) -> ButtonView
 ```
 
 # Checkbox
@@ -787,7 +792,7 @@ It also possible to receive action from **publisher** presented above.
 There is only one possibility to initialize the icon button.
 
 ```swift
-let textLink = TextLinkView(
+let textLink = IconButtonView(
     theme: theme,
     intent: .main,
     variant: .filled,
@@ -805,17 +810,17 @@ To update Button there are several functions available:
 
 - Set the image of the icon button for a state.
 ```swift
-func image(_ image: Image?, for state: ControlState)
+func image(_ image: Image?, for state: ControlState) -> IconButtonView
 ```
 
 - Set the icon button to disabled.
 ```swift
-func disabled(_ isDisabled: Bool)
+func disabled(_ isDisabled: Bool) -> IconButtonView
 ```
 
 - Set the icon button to selected.
 ```swift
-func selected(_ isSelected: Bool)
+func selected(_ isSelected: Bool) -> IconButtonView
 ```
 
 # Image

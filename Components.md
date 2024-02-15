@@ -320,7 +320,7 @@ The SwiftUI component of the checkbox.
 ### CheckboxView Initializer
 Checkbox has customizable parameters in initialization:
 * `text`: The checkbox text.
-* `checkedImage`: The tick-checkbox image for checked-state.
+* `checkedImage: Image`: The tick-checkbox image for checked-state.
 * `alignment`: Positions the checkbox on the leading or trailing edge of the view.
 * `theme`: The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
 * `intent`: The current intent of component.`.main` by default.
@@ -346,10 +346,12 @@ Checkbox has customizable parameters in initialization:
 * `publisher: some Publisher<CheckboxSelectionState, Never>` All state changes to the checkbox will be published to the publisher. The publisher is an alternative to the delegate to be informed of state changes.
 * `text: String?` The label displayed to the checkbox.
 * `attributedText: NSAttributedString?` As an alternative to the text, an attributed text may be used for the label
+* `checkedImage: UIImage`: The tick-checkbox image for checked-state.
 * `selectionState: CheckboxSelectionState`. The current selection state of the checkbox.
-* `isEnabled: Bool`. The control state of the checkbox (e.g. `true` or `false`).
 * `theme: Theme`. The current theme.
 * `intent`: The current intent.
+* `alignment: CheckboxAlignment`: Positions the checkbox on the leading or trailing edge of the view.
+* `isEnabled: Bool`. The control state of the checkbox (e.g. `true` or `false`).
 
 # Checkbox Group
 
@@ -359,7 +361,7 @@ A SwiftUI implementation of the check box group
 ### CheckboxGroupView Initialization
 Group view has the following parameters:
 * `title`: An optional group title displayed on top of the checkbox group.
-* `checkedImage`: The tick-checkbox image for checked-state.
+* `checkedImage: Image`: The tick-checkbox image for checked-state.
 * `items`: An array containing of multiple `CheckboxGroupItemProtocol`. Each array item is used to render a single checkbox.
 * `layout`: The layout of the group can be horizontal or vertical.
 * `alignment`: The checkbox is positioned on the leading or trailing edge of the view.
@@ -372,7 +374,7 @@ A UIKit implementation of the check box group.
 ### CheckboxUIGroupView Initialization
 Group view has the following parameters:
 * `title`: An optional group title displayed on top of the checkbox group.
-* `checkedImage`: The tick-checkbox image for checked-state.
+* `checkedImage: UIImage`: The tick-checkbox image for checked-state.
 * `items`: An array containing of multiple `CheckboxGroupItemProtocol`. Each array item is used to render a single checkbox.
 * `layout`: The layout of the group can be horizontal or vertical.
 * `alignment`: The checkbox is positioned on the leading or trailing edge of the view.
@@ -383,7 +385,8 @@ Group view has the following parameters:
 ### CheckboxUIGroupView Properties
 * `delegate: CheckboxGroupUIViewDelegate?` An optional delegate CheckboxGroupUIViewDelegate` which may be set to retrieve changes to the checkboxes. A delegate may be used instead of the publisher.
 * `publisher: some Publisher<[any CheckboxGroupItemProtocol], Never>`. Changes to the checkbox group are published to the publisher. As an alternative to subscribing to the published changes, a delegate may be used.
-* `title: String?`. An optional title of the checkbox group displayed on top of the group.`(Deprecated)`
+* `title: String?`. An optional title of the checkbox group displayed on top of the group.
+* `checkedImage: UIImage`: The tick-checkbox image for checked-state.
 * `layout: CheckboxGroupLayout`. The layout of the checkbox 
 * `alignment: CheckboxAlignment`. The checkbox is positioned on the leading or trailing edge of the view.
 * `intent:` The current intent.
@@ -446,6 +449,7 @@ let position: CheckboxPosition
    CheckboxGroupItemDefault(title: Self.multilineText, id: "2", selectionState: .unselected, isEnabled: true),
    CheckboxGroupItemDefault(attributedTitle: Self.attributeText, id: "3", selectionState: .indeterminate, isEnabled: true)
 ]
+@State private var isEnabled: CheckboxSelectionState = CheckboxSelectionState.selected
 let checkedImage = UIImage(systemName: "checkmark")!.withRenderingMode(.alwaysTemplate)
 
 var body: some View {
@@ -458,6 +462,7 @@ var body: some View {
        intent: .main,
        accessibilityIdentifierPrefix: "group"
     )
+    .disabled(self.isEnabled == .unselected)
 }
 ```
 
@@ -512,15 +517,33 @@ checkbox.publisher.sink { [weak self] changeState in
 var body: some View {
     VStack {
         Text("Lorem Ipsum is dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard")
+
         CheckboxView(
             text: "Do you agree?", 
             checkedImage: checkedImage, 
             alignment: .left,
             theme: self.theme,
             intent: .main,
-            isEnabled: true, 
             selectionState: $selection
         )
+        .disabled(self.isEnabled == .unselected)
+    }
+
+    // HStack Usage (There might be improvment here to get rid of .fixedSize() modifier)
+
+    HStack {
+        Text("Lorem Ipsum is dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard")
+
+        CheckboxView(
+            text: "Do you agree?", 
+            checkedImage: checkedImage, 
+            alignment: .left,
+            theme: self.theme,
+            intent: .main,
+            selectionState: $selection
+        )
+        .disabled(self.isEnabled == .unselected)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 ```

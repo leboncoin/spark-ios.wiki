@@ -1516,6 +1516,7 @@ Parameters:
 * `variant`: The tag variant, e.g. `outlined`, `filled`, `tinted`.
 * `iconImage`: An icon used in tag.
 * `text`: The text of the tag.
+* `attributedText`: The attributed text of the tag.
 
 **Note**: you can use Tag with text and/or icon. But one of these properties is a must have!
 
@@ -1528,11 +1529,13 @@ Default values:
 * `variant`: `.filled`.
 * `iconImage`: `nil`.
 * `text`: `nil`.
+* `attributedText`: `nil`.
 
 Modifiers:
 * `.intent(TagIntent) -> Self`.
 * `.variant(TagVariant) -> Self`.
 * `.text(String?) -> Self`.
+* `.attributedText(_ attributedText: AttributedString?) -> Self`.
 * `.iconImage(Image?) -> Self`.
 * `.accessibility(String, String? = nil) -> some View`: first parameter is the accessibility identifier. Second -- is the label identifier. If value is nil and text is set, the label identifier will be the text value. Returns current Tag view.
 
@@ -1550,7 +1553,16 @@ let fullTagView = TagUIView(
     intent: .alert,
     variant: .tinted,
     iconImage: iconImage,
-    text: self.itemViewModel.text
+    text: "Tag with text"
+)
+
+// Tag with both icon and attributedText
+let fullTagView = TagUIView(
+    theme: self.theme,
+    intent: .alert,
+    variant: .tinted,
+    iconImage: iconImage,
+    attributedText: NSAttributedString(string: "Tag with text")
 )
 
 // Tag with icon only
@@ -1568,11 +1580,20 @@ let textTagView = TagUIView(
     variant: .outlined,
     text: "Tag with text only"
 )
+
+// Tag with attributedText only
+let textTagView = TagUIView(
+    theme: self.theme,
+    intent: .info,
+    variant: .outlined,
+    attributedText: NSAttributedString(string: "Tag with text only")
+)
 ```
 
 ### TagView
 
 ```swift
+// Tag with both icon and text
 TagView(theme: self.theme)
     .intent(.neutral)
     .variant(.tinted)
@@ -1581,6 +1602,16 @@ TagView(theme: self.theme)
     .accessibility(identifier: "MyTag0",
                    label: "It's my first tag")
 
+// Tag with both icon and attributedText
+TagView(theme: self.theme)
+    .intent(.neutral)
+    .variant(.tinted)
+    .iconImage(Image("checkbox"))
+    .attributedText(AttributedString"Tag with text"))
+    .accessibility(identifier: "MyTag0",
+                   label: "It's my first tag")
+
+// Tag with icon only
 TagView(theme: self.theme)
     .intent(.support)
     .variant(.filled)
@@ -1588,10 +1619,19 @@ TagView(theme: self.theme)
     .accessibility(identifier: "MyTag1",
                    label: "It's my second tag")
 
+// Tag with text only
 TagView(theme: self.theme)
     .intent(.success)
     .variant(.outlined)
     .text("It's my third tag")
+    .accessibility(identifier: "MyTag2",
+                   label: nil)
+
+// Tag with text only
+TagView(theme: self.theme)
+    .intent(.success)
+    .variant(.outlined)
+    .attributedText(AttributedString"Tag with text"))
     .accessibility(identifier: "MyTag2",
                    label: nil)
 ```

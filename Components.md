@@ -923,7 +923,7 @@ WIP
 ## Specifications 
 The progress tracker specifications on Zeroheight are [here](https://spark.adevinta.com/1186e1705/p/549af2-progress-tracker).
 
-![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/progress_tracker_anatomy.png)
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/progress_tracker_anantomy.png)
 
 ## Usage
 The Progress Tracker is currently only available in UIKit. The SwiftUI version is being implemented. The progress tracker may be used as a control, or just as a visual element.
@@ -931,6 +931,10 @@ When used as a control, there are three types of interaction possibilities:
 - Discrete: Only the item next to the current page indicator may be pressed, either in forward or backward direction. No page may be skipped. If of the next indicator is disabled, then it is not possible to navigate beyond this disabled indicator.
 - Continuous: The interaction is very similar to the discrete interaction. The difference here is, that by dragging the finger across the component the following page will become selected.
 - Independent: With this interaction, no restriction is placed on which page may be selected. 
+
+Changes to the current page may be received by:
+- subscribing to the `publisher`
+- adding an action for `valueChanged`.
 
 ## Configuration
 By default, the current page number is shown on the progress tracker indicator.
@@ -940,6 +944,8 @@ It is possible to set different images on the progress tracker indicators for di
 - preferred current page indicator image is the indicator image shown on the current selected page
 - set an image for a specific page
 - set a current page indicator for a specific page.
+Alternatively, to using icons for the indicator, a string of two characters may be used.
+The indicator will show no content, if the size is small.
 
 ### ProgressTrackerUIControl
 The progress tracker has customizable parameters during initialization:
@@ -959,6 +965,9 @@ The progress tracker has customizable parameters during initialization:
 * `size`:  The size of the progress tracker indicators, (.small, .medium, .large). 
 * `numberOfPages`: The number of progress tracker indicators to show.
 * `orientation`:  The layout orientation of the component, (.vertical, .horizontal). Default is .horizontal.
+
+## Modifiers
+
 
 # Radio-button
 Component used when only one choice may be selected in a series of options.

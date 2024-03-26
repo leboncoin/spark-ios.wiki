@@ -926,25 +926,39 @@ The progress tracker specifications on Zeroheight are [here](https://spark.adevi
 ![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/progress_tracker_anatomy.png)
 
 ## Usage
-The Progress Tracker is currently only available in UIKit. The SwiftUI version is being implemented.
+The Progress Tracker is currently only available in UIKit. The SwiftUI version is being implemented. The progress tracker may be used as a control, or just as a visual element.
+When used as a control, there are three types of interaction possibilities:
+- Discrete: Only the item next to the current page indicator may be pressed, either in forward or backward direction. No page may be skipped. If of the next indicator is disabled, then it is not possible to navigate beyond this disabled indicator.
+- Continuous: The interaction is very similar to the discrete interaction. The difference here is, that by dragging the finger across the component the following page will become selected.
+- Independent: With this interaction, no restriction is placed on which page may be selected. 
+
+## Configuration
+By default, the current page number is shown on the progress tracker indicator.
+It is possible to set different images on the progress tracker indicators for different states:
+- completed image, for pages that have been visited
+- preferred indicator image is a default indicator image
+- preferred current page indicator image is the indicator image shown on the current selected page
+- set an image for a specific page
+- set a current page indicator for a specific page.
 
 ### ProgressTrackerUIControl
 The progress tracker has customizable parameters during initialization:
 
 #### Initialization with labels
-* theme: the general theme. The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming).
-* intent: The intent defining the colors.
-* variant: Tinted or outlined.
-* size:  (.small, .medium, .large). Default is `.medium`.
-* labels: [String]. The (optional) labels show under the progress tracker indicator.
-* orientation:  (.vertical, .horizontal). Default is .horizontal.
+* `theme`: the general theme. The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming).
+* `intent`: The intent defining the colors.
+* `variant`: Tinted or outlined.
+* `size`:  The size of the progress tracker indicators, (.small, .medium, .large). Default is `.medium`.
+* `labels`: [String]. The (optional) labels show under the progress tracker indicator.
+* `orientation`:  The layout orientation of the component,(.vertical, .horizontal). Default is .horizontal.
 
 #### Initialization without labels
-* theme: the general theme. The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming).
-* intent: The intent defining the colors.
-* variant: Tinted or outlined.
-* size:  (.small, .medium, .large). The number of progress tracker indicators to show.
-* orientation:  (.vertical, .horizontal). Default is .horizontal.
+* `theme`: the general theme.
+* `intent`: The intent defining the colors.
+* `variant`: Tinted or outlined.
+* `size`:  The size of the progress tracker indicators, (.small, .medium, .large). 
+* `numberOfPages`: The number of progress tracker indicators to show.
+* `orientation`:  The layout orientation of the component, (.vertical, .horizontal). Default is .horizontal.
 
 # Radio-button
 Component used when only one choice may be selected in a series of options.

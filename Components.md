@@ -916,11 +916,41 @@ ProgressBarIndeterminateView(
 )
 ```
 
+# Progress-Tracker
+'A progress tracker component is a visual navigation element typically used to display progress or guide user through a multi-step process'. The progress tracker is similar to the UIPageControl in UIKit.
+WIP
+
+## Specifications 
+The progress tracker specifications on Zeroheight are [here](https://spark.adevinta.com/1186e1705/p/549af2-progress-tracker).
+
+![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/progress_tracker_anatomy.png)
+
+## Usage
+The Progress Tracker is currently only available in UIKit. The SwiftUI version is being implemented.
+
+### ProgressTrackerUIControl
+The progress tracker has customizable parameters during initialization:
+
+#### Initialization with labels
+* theme: the general theme. The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming).
+* intent: The intent defining the colors.
+* variant: Tinted or outlined.
+* size:  (.small, .medium, .large). Default is `.medium`.
+* labels: [String]. The (optional) labels show under the progress tracker indicator.
+* orientation:  (.vertical, .horizontal). Default is .horizontal.
+
+#### Initialization without labels
+* theme: the general theme. The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming).
+* intent: The intent defining the colors.
+* variant: Tinted or outlined.
+* size:  (.small, .medium, .large). The number of progress tracker indicators to show.
+* orientation:  (.vertical, .horizontal). Default is .horizontal.
+
 # Radio-button
 Component used when only one choice may be selected in a series of options.
 
 ## Specifications
-The radio button specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/98058f-radio-button).
+The radio button specifications on Zeroheight are [here](https://spark.adevinta.com/1186e1705/p/98058f-radio-button).
 
 ![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/radiobutton_anatomy.png)
 

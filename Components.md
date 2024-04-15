@@ -716,7 +716,9 @@ Parameters:
 * `component`: The component (UIControl) is covered by formfield.
 * `feedbackState`: The formfield feedback state. 'Default' or 'Error'.(There aren't design changes for Success and Info states. They will be managed with 'Default')
 * `title`: An option string. The title is rendered above the component.
+* `attributedTitle`: An option attributed string to change label of font or size.
 * `description`: An option string. The title is rendered under the component.
+* `attributedDescription`: An option attributed string to change helper message of font or size.
 * `isTitleRequired`: A bool value to add asterisk character at the end of title for specifying required field.
 
 ## Examples

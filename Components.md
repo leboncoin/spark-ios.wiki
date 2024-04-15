@@ -742,10 +742,10 @@ let formfield = FormFieldUIView(
 view.addSubview(formfield)
 
 NSLayoutConstraint.activate([
-  formfield.leadingAnchor.constraint(equalTo: formfield.leadingAnchor),
-  formfield.trailingAnchor.constraint(equalTo: formfield.trailingAnchor),
-  formfield.topAnchor.constraint(equalTo: formfield.topAnchor),
-  formfield.bottomAnchor.constraint(equalTo: formfield.bottomAnchor)
+  formfield.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+  formfield.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+  formfield.topAnchor.constraint(equalTo: view.topAnchor),
+  formfield.bottomAnchor.constraint(equalTo: view.bottomAnchor)
 ])
 ```
 

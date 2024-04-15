@@ -774,7 +774,7 @@ var body: some View {
        description: "Your agreement is important to us.",
        isTitleRequired: false
     )
-   .disabled(self.isEnabled == .selected ? false : true)
+   .disabled(false)
 }
 ```
 

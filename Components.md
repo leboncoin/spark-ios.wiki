@@ -686,6 +686,63 @@ var body: some View {
 }
 ```
 
+# FormField
+A wrapper component which support UIControl components with label and helper message.
+
+![image](https://github.com/adevinta/spark-ios/assets/139964419/01c958d7-bc55-4aa2-9153-cdb6270c0a02)
+
+## Specifications
+The icon specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/11373f-icon).
+
+## Usage
+Icon is available on UIKit and SwiftUI.
+
+### FormFieldUIView
+Parameters:
+* `iconImage`: The image to present.
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The intent of icon, e.g. alert, neutral
+* `size`: The size of icon, e.g. small, large
+
+### FormFieldView
+Parameters:
+* `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
+* `intent`: The intent of icon, e.g. alert, neutral
+* `size`: The size of icon, e.g. small, large
+* `iconImage`: The image to present.
+
+## Examples
+### FormFieldUIView
+
+```swift
+let icon = IconUIView(
+  iconImage: UIImage(systemName: "lock.circle"),
+  theme: theme,
+  intent: intent,
+  size: .small
+)
+
+view.addSubview(icon)
+NSLayoutConstraint.activate([
+  icon.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+  icon.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+  icon.topAnchor.constraint(equalTo: view.topAnchor),
+  icon.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+])
+```
+
+### FormFieldView
+```swift
+var body: some View {
+    IconView(
+        theme: SparkTheme.shared,
+        intent: self.intent,
+        size: self.size,
+        iconImage: Image("lock.circle")
+    )
+}
+```
+
 # Icon Button
 
 Icon Buttons are clickable elements used to trigger actions

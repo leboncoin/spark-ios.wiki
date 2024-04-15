@@ -687,59 +687,92 @@ var body: some View {
 ```
 
 # FormField
-A wrapper component which support UIControl components with label and helper message.
+A wrapper component which support UIControl components with label and helper message (Success/Info/Error management).
 
 ![image](https://github.com/adevinta/spark-ios/assets/139964419/01c958d7-bc55-4aa2-9153-cdb6270c0a02)
 
 ## Specifications
-The icon specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/11373f-icon).
+The formfield specifications on Zeroheight is [here](https://spark.adevinta.com/1186e1705/p/590121-components).
 
 ## Usage
-Icon is available on UIKit and SwiftUI.
+FormField is available on UIKit and SwiftUI.
 
 ### FormFieldUIView
 Parameters:
-* `iconImage`: The image to present.
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `intent`: The intent of icon, e.g. alert, neutral
-* `size`: The size of icon, e.g. small, large
+* `component`: The component (UIControl) is covered by formfield.
+* `feedbackState`: The formfield feedback state. 'Default' or 'Error'.(There aren't design changes for Success and Info states. They will be managed with 'Default')
+* `title`: An option string. The title is rendered above the component.
+* `attributedTitle`: An option attributed string to change label of font or size.
+* `description`: An option string. The title is rendered under the component.
+* `attributedDescription`: An option attributed string to change helper message of font or size.
+* `isTitleRequired`: A bool value to add asterisk character at the end of title for specifying required field.
+* `isEnabled`: A bool value to change wrapped component enabled state
+* `isSelected`: A bool value to change wrapped component selected state
 
 ### FormFieldView
 Parameters:
 * `theme`: The current Spark-Theme. [You can always define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming)
-* `intent`: The intent of icon, e.g. alert, neutral
-* `size`: The size of icon, e.g. small, large
-* `iconImage`: The image to present.
+* `component`: The component (UIControl) is covered by formfield.
+* `feedbackState`: The formfield feedback state. 'Default' or 'Error'.(There aren't design changes for Success and Info states. They will be managed with 'Default')
+* `title`: An option string. The title is rendered above the component.
+* `description`: An option string. The title is rendered under the component.
+* `isTitleRequired`: A bool value to add asterisk character at the end of title for specifying required field.
 
 ## Examples
 ### FormFieldUIView
 
 ```swift
-let icon = IconUIView(
-  iconImage: UIImage(systemName: "lock.circle"),
-  theme: theme,
-  intent: intent,
-  size: .small
+let component: UIControl = CheckboxUIView(
+   theme: SparkTheme.shared,
+   text: "Hello World",
+   checkedImage: DemoIconography.shared.checkmark.uiImage,
+   selectionState: .unselected,
+   alignment: .left
 )
 
-view.addSubview(icon)
+let formfield = FormFieldUIView(
+   theme: SparkTheme.shared,
+   component: self.component,
+   feedbackState: .default,
+   title: "Agreement",
+   description: "Your agreement is important to us."
+)
+
+view.addSubview(formfield)
+
 NSLayoutConstraint.activate([
-  icon.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-  icon.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-  icon.topAnchor.constraint(equalTo: view.topAnchor),
-  icon.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+  formfield.leadingAnchor.constraint(equalTo: formfield.leadingAnchor),
+  formfield.trailingAnchor.constraint(equalTo: formfield.trailingAnchor),
+  formfield.topAnchor.constraint(equalTo: formfield.topAnchor),
+  formfield.bottomAnchor.constraint(equalTo: formfield.bottomAnchor)
 ])
 ```
 
 ### FormFieldView
 ```swift
+var component: some View {
+   CheckboxView(
+      text: "Hello World",
+      checkedImage: DemoIconography.shared.checkmark.image,
+      theme: SparkTheme.shared,
+      intent: .success,
+      selectionState: .constant(.selected)
+   )
+}
+
 var body: some View {
-    IconView(
-        theme: SparkTheme.shared,
-        intent: self.intent,
-        size: self.size,
-        iconImage: Image("lock.circle")
+    FormFieldView(
+       theme: SparkTheme.shared,
+       component: {
+          self.component
+       },
+       feedbackState: .default,
+       title: "Agreement",
+       description: "Your agreement is important to us.",
+       isTitleRequired: false
     )
+   .disabled(self.isEnabled == .selected ? false : true)
 }
 ```
 

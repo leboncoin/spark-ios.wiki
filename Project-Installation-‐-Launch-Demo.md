@@ -56,17 +56,9 @@ If you have some troubles during the installation, please check the [documentati
 
 ## Get the project
 
-There is many possibilities to get the project and launch it on your mac.
+There are 2 possibilities to get the project and launch it on your mac :
 
-### Github
-
-#### Download the project from Github.
-
-1. Go to the [Spark Github](https://github.com/adevinta/spark-ios).
-2. Tap on the **<> Code** button (it's a green 🟢 button).
-3. Tap on **Download ZIP**.
-
-### Terminal
+### 1. Terminal (recommended method)
 
 #### Download the project from Terminal.
 
@@ -74,6 +66,14 @@ There is many possibilities to get the project and launch it on your mac.
 2. Then write ```git clone https://github.com/adevinta/spark-ios.git``` to clone the project.
 3. Then go to the project: ```cd spark-ios```.
 4. Check if there is many files/folders when you write ```ls```.
+
+### 2. Github
+
+#### Download the project from Github.
+
+1. Go to the [Spark Github](https://github.com/adevinta/spark-ios).
+2. Tap on the **<> Code** button (it's a green 🟢 button).
+3. Tap on **Download ZIP**.
 
 ### Change branch
 

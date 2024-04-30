@@ -1834,6 +1834,7 @@ To access left and right views, use
     var leftView: UIView? { get set }
     var rightView: UIView? { get set }
 ```
+Do note that when setting left and/or right views, the TextField needs to be refreshed (as it is for UITextField)
 
 ### `TextFieldAddonsUIView`
 

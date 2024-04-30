@@ -1811,6 +1811,46 @@ TagView(theme: self.theme)
                    label: nil)
 ```
 
+# TextField & TextFieldAddons
+The TextField component allows users to write in the space provided for the content.  
+It has optional embedded left and right views.  
+
+The TextFieldAddons adds a left and right addons management on top of the TextField.  
+
+At most you could have
+`[Left Addon, [Left View, TextField, Right View], Right Addon]`
+
+## Specifications
+The TextField specifications on Zeroheight are [here](https://zeroheight.com/1186e1705/v/latest/p/773c60-input--text-field).
+
+## UIKit
+
+### `TextFieldUIView`
+
+`TextFieldUIView` is a subclass of the native `UITextField` so you can use it as usual.  
+
+To access left and right views, use
+```swift
+    var leftView: UIView? { get set }
+    var rightView: UIView? { get set }
+```
+
+### `TextFieldAddonsUIView`
+
+`TextFieldAddonsUIView` is a `UIControl` that embbeds a `TextFieldUIView` inbetween a `leftAddon: UIView?` and a `rightAddon: UIView?`.
+
+To access left and right addons, use
+```swift
+    var leftAddon: UIView? { get }
+    var rightAddon: UIView? { get }
+
+    func setLeftAddon(_ leftAddon: UIView?, withPadding: Bool) {}
+    func setRightAddon(_ leftAddon: UIView?, withPadding: Bool) {}
+```
+
+## Properties
+- `theme`: The textfield's current theme
+- `intent`: The textfield's current intent
 
 # Textlink
 A textlink is a reference to a resource.

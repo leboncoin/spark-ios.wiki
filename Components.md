@@ -1018,15 +1018,17 @@ The progress tracker specifications on Zeroheight are [here](https://spark.adevi
 ![Figma anatomy](https://github.com/adevinta/spark-ios/blob/main/wiki_assets/progress_tracker_anantomy.png)
 
 ## Usage
-The Progress Tracker is currently only available in UIKit. The SwiftUI version is being implemented. The progress tracker may be used as a control, or just as a visual element.
+The Progress Tracker is available in UIKit and SwiftUI. It may be used as a control, or just as a visual element.
 When used as a control, there are three types of interaction possibilities:
 - Discrete: Only the item next to the current page indicator may be pressed, either in forward or backward direction. No page may be skipped. If of the next indicator is disabled, then it is not possible to navigate beyond this disabled indicator.
 - Continuous: The interaction is very similar to the discrete interaction. The difference here is, that by dragging the finger across the component the following page will become selected.
 - Independent: With this interaction, no restriction is placed on which page may be selected. 
 
-Changes to the current page may be received by:
+In UIKit changes to the current page may be received by:
 - subscribing to the `publisher`
 - adding an action for `valueChanged`.
+
+In SwiftUI, changes are received using a binding.
 
 ## Configuration
 By default, the current page number is shown on the progress tracker indicator.
@@ -1039,6 +1041,7 @@ It is possible to set different images on the progress tracker indicators for di
 Alternatively, to using icons for the indicator, a string of two characters may be used.
 The indicator will show no content, if the size is small.
 
+## UIKIT
 ### ProgressTrackerUIControl
 The progress tracker has customizable parameters during initialization:
 
@@ -1090,6 +1093,41 @@ The progress tracker has customizable parameters during initialization:
 - `getPreferredIndicatorImage() -> UIImage?`: Return the default preferred indicator image.
 - `setPreferredCurrentPageIndicatorImage(_ image: UIImage?)`: Set the default image for the current page indicator.
 - `getPreferredCurrentPageIndicatorImage() -> UIImage?`: Return the default image for the current page indicator.
+
+## SwiftUI
+
+#### Initialization with labels
+* `theme`: the general theme. The current Spark-Theme. [You always can define your own theme.](https://github.com/adevinta/spark-ios/wiki/Theming#your-own-theming).
+* `intent`: The intent defining the colors.
+* `variant`: Tinted or outlined.
+* `size`:  The size of the progress tracker indicators, (.small, .medium, .large). Default is `.medium`.
+* `labels`: [String]. The (optional) labels show under the progress tracker indicator.
+* `orientation`:  The layout orientation of the component,(.vertical, .horizontal). Default is .horizontal.
+* `currentPageIndex`: Binding<Int>, the current page
+
+#### Initialization without labels
+* `theme`: the general theme.
+* `intent`: The intent defining the colors.
+* `variant`: Tinted or outlined.
+* `size`:  The size of the progress tracker indicators, (.small, .medium, .large). 
+* `numberOfPages`: The number of progress tracker indicators to show.
+* `orientation`:  The layout orientation of the component, (.vertical, .horizontal). Default is .horizontal.
+* `currentPageIndex`: Binding<Int>, the current page
+
+## Modifiers
+
+- `useFullWidth(_ fullWidth: Bool) -> ProgressTrackerView`:  If use full width is set to true, the horizontal view will try and scale as wide as possible. If it is not true, it will only use as little space as required.
+- `indicatorImage(_ image: Image?, forIndex index: Int) -> ProgressTrackerView`: Set the indicator image at the specified index
+- `currentPageIndicatorImage(_ image: Image?, forIndex index: Int) -> ProgressTrackerView`: Set the current indicator image at the given index. This indicator image will be shown when the page is selected.
+- `attributedLabel(_ attributedLabel: AttributedString?, forIndex index: Int) -> ProgressTrackerView`: Set an attributed label aligned to the corresponding indicator. This will be below the indicator in a horizontal alignment and to the right of it in a vertical alignment. Setting an attributed label and label are mutually exclusive. Setting a label at the position of an attributed label will overwrite the attributed label.
+- `label(_ label: String?, forIndex index: Int) -> ProgressTrackerView`: Set a label at the corresponding index. This will overwrite an existing attributed label at the same position.
+`- indicatorLabel(_ label: String?, forIndex index: Int) -> ProgressTrackerView`: Set a string (max 2 characters) on the indicator for the given index.
+- `completedIndicatorImage(_ image: Image?) -> ProgressTrackerView`: Set the indicator image of the already visited pages.
+- `disable(_ isDisabled: Bool, forIndex index: Int) -> ProgressTrackerView`: Disable/Enable the indicator at given index.
+- `preferredIndicatorImage(_ image: Image?) -> ProgressTrackerView`:  Set the default preferred indicator image.
+- `preferredCurrentPageIndicatorImage(_ image: Image?) -> ProgressTrackerView`: Set the default image for the current page indicator.
+- `showDefaultPageNumber(_ showPageNumber: Bool) -> ProgressTrackerView`:  Set if the default page number should be shown.
+- `interactionState(_ interactionState: ProgressTrackerInteractionState) -> ProgressTrackerView`: Set the current interaction state
 
 # Radio-button
 Component used when only one choice may be selected in a series of options.

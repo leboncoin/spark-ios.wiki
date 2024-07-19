@@ -1,4 +1,4 @@
-This project use [Sourcery](https://github.com/krzysztofzablocki/Sourcery) to generate some mock and tests scenarios.
+All packages use [Sourcery](https://github.com/krzysztofzablocki/Sourcery) to generate some mock and tests scenarios.
 
 ## AutoMockable.generated
 

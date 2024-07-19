@@ -5,6 +5,7 @@ You can see all our repositories on this [list](https://github.com/orgs/adevinta
 There is five types of repositories :
 - **spark-ios** : import latest version of theming and all components packages. Contains also the demo app. *(Public repository)*
 - **spark-ios-common** : contains the common code using by two or more repositories. *(Public repository)*
+  - The code which should not be accessible by our customers is protected by **@_spi annotation**.
 - **spark-ios-component-XYZ** : Spark component in SwiftUI and UIKit. *(Public repositories)*
 - **spark-ios-configuration** : macOS application to manage and test Spark. *(Private repository)*
 - **spark-ios-template** : repository template used for creating a component. *(Private template)*

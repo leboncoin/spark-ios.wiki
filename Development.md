@@ -52,7 +52,8 @@ rm -rf ~/Library/org.swift.swiftpm
 4. On your ticket, on the right panel, add **development branch** with the PullRequest link.
 5. Check if the **CI succeed**: *linter*, *build* and *tests* on the module. *<u>(note 1.1)</u>* 
 6. Move the ticket on **Ready for review** column.
-7. When the Pull Request is **Approved**, you can generate the demo app so that someone tests your modification. Check the **CI** / **Packages** section on this page to run the action.
+7. When the Pull Request is **Approved**, you can generate the demo app so that someone tests your modification. Check the [CI
+/ Packages](https://github.com/adevinta/spark-ios/wiki/Development#packages) section on this page to run the action.
 8. Move the ticket on the **Testing** column.
 9. If the tester validates the modification, you can **merge** your modification.
 10. Move the ticket to **Ready for Production**.

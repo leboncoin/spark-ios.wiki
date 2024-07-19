@@ -48,6 +48,9 @@ rm -rf ~/Library/org.swift.swiftpm
 
 1. Create a **ticket** on the [board](https://github.com/orgs/adevinta/projects/4).
 2. Make your **modification** on the *module* and on *spark-ios* (optional).
+   - code
+   - unit tests
+   - snapshot testings
 3. Create a **Pull Request** with the ticket number in the *module* and on *spark-ios* (optional).
 4. On your ticket, on the right panel, add **development branch** with the PullRequest link.
 5. Check if the **CI succeed**: *linter*, *build* and *tests* on the module. *<u>(note 1.1)</u>* 

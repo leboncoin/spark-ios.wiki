@@ -44,6 +44,39 @@ rm -rf ~/Library/Caches/org.swift.swiftpm
 rm -rf ~/Library/org.swift.swiftpm
 ```
 
+
+
+### Tools
+
+#### Sourcery
+
+Spark using **sourcery** to generate mock and the generated mock is **never push on github**. 
+
+The complexity with a multi-repo solution is : if a module *(A)* need to have access to the mock from the module *(B)*, sourcery must be run on the module A and B. But if the module B is an external dependency, the sourcery should be executed from the derived data folder.
+
+**Solution :** run sourcery with Sparkans ! It will automatically run sourcery for the current component and also on all external dependencies.
+After run sourcery with Sparkans, **you must reload the xcode project and clean it**.
+
+#### Swiftlint
+
+Spark using **swiftlint** to enforce Swift style and conventions.
+
+You can run swiftlint with **Sparkans** application.
+
+Please, run the swiftlint before push your code. If some errors are found in the CI and not in local, try to update the swiftlint version on your mac.
+```
+brew upgrade swiftlint
+```
+
+#### Xcodegen
+
+Spark using **xcodegen** to generate the xcodeproj for two repositories :
+- spark-ios
+- spark-ios-configuration.
+
+You can run xcodegen with **Sparkans** application.
+
+
 ### Process
 
 1. Create a **ticket** on the [board](https://github.com/orgs/adevinta/projects/4).

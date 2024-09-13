@@ -1,4 +1,4 @@
-## Prerequisites
+# Prerequisites
 
 You must install *two applications* to test the Spark demo app.
 - [Xcode](https://apps.apple.com/fr/app/xcode/id497799835?mt=12).
@@ -8,15 +8,23 @@ You must install *two applications* to test the Spark demo app.
 
 # Instruction
 
-## Install more simulators (devices & iOS versions)
-
-1. Open **Xcode**.
-2. In the menu bar, go to ```Window``` -> ```Devices and Simulators```.
-3. Choose **Simulators** on the left panel.
-4. Tap on the **+** button on the bottom left and follow the instructions. (**Note :** You can also removed simulators).
-
-
 ## Testing Process
+
+You have two possibilities to test the demo app :
+1. Test the Demo app from the current main branch of **spark-ios repository**.
+2. Test the Demo app from a **component repository**. The component repository from a pull request will be injected in the Demo app.
+
+
+### 1. Demo app from main
+
+1. Go to [Actions](https://github.com/adevinta/spark-ios/actions) in spark-ios
+2. On the left panel, select **build-demo-app-from-main**
+3. Click on **Run workflow** button, select the **main branch** (or an another one if you want) then click on **Run workflow**.
+4. A new line below the Run workflow should be appear. Wait until you have the green round icon on the new line.
+5. Click on the **title** of this line.
+6. On the **Artifacts** section, **download** the SparkMainDemo.app.
+
+### 2. Demo app from component
 
 1. Go to the **Pull Request** page.
 2. Search the last *github-actions (bot)* comment and **download** the **SparkDemo.app**. See example [here](https://github.com/adevinta/spark-ios-component-badge/pull/15).
